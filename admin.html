@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>The Commerce Forum — Attendance Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CSS CUSTOM PROPERTIES
+       ========================================================================== */
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0b1220;
+      --bg-card: #111827;
+      --bg-card-elevated: rgba(17, 24, 39, 0.86);
+      --bg-input: rgba(7, 11, 20, 0.72);
+      --bg-hover: rgba(255, 255, 255, 0.04);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-gold: rgba(234, 179, 8, 0.35);
+
+      --gold-primary: #eab308;
+      --gold-highlight: #f59e0b;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #eab308 55%, #ca8a04 100%);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+
+      --crimson: #ef4444;
+      --crimson-soft: rgba(239, 68, 68, 0.14);
+      --crimson-border: rgba(239, 68, 68, 0.35);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-gold: 0 8px 24px -6px rgba(234, 179, 8, 0.32);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(59, 130, 246, 0.12), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 5%, rgba(234, 179, 8, 0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & SHELL
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-3) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: var(--space-6) var(--space-5) var(--space-8);
+        gap: var(--space-6);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .app-shell {
+        padding: var(--space-6) var(--space-8) var(--space-8);
+      }
+    }
+
+    .section-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 1024px) {
+      .section-grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .section-grid-equal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 1024px) {
+      .section-grid-equal {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* ==========================================================================
+       4. GLASS CARDS & SECTION HEADERS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: var(--space-5);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: var(--space-6);
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .card-icon.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .card-icon.crimson {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       5. EXECUTIVE HEADER
+       ========================================================================== */
+    .exec-header {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 18, 32, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 900px) {
+      .exec-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-5) var(--space-6);
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--gold-gradient);
+      color: #070b14;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-gold);
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    .brand-subtitle {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-pill.open {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .status-pill.open .dot {
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .status-pill.closed {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: #fca5a5;
+    }
+
+    .status-pill.closed .dot {
+      background: var(--crimson);
+    }
+
+    .status-pill.demo {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fcd34d;
+    }
+
+    .status-pill.demo .dot {
+      background: var(--amber);
+    }
+
+    .status-pill.firebase {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #93c5fd;
+    }
+
+    .status-pill.firebase .dot {
+      background: var(--blue);
+    }
+
+    /* ==========================================================================
+       6. STAGE PIN DISPLAY CARD & EVENT OVERVIEW
+       ========================================================================== */
+    .stage-pin-card {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(234, 179, 8, 0.14), transparent 55%),
+        linear-gradient(155deg, #111827 0%, #0b1220 100%);
+      border: 1px solid var(--border-gold);
+    }
+
+    .stage-pin-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .stage-event-meta {
+      min-width: 0;
+    }
+
+    .stage-event-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .stage-event-date {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .stage-pin-box {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-5) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-3);
+    }
+
+    .stage-pin-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+    }
+
+    .stage-pin-digits {
+      font-family: var(--font-mono);
+      font-size: clamp(2.25rem, 8vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .stage-pin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+      width: 100%;
+    }
+
+    .storage-notice {
+      margin-top: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .storage-notice svg {
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       7. FORMS, CONTROLS & BUTTONS
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-error {
+      font-size: 0.75rem;
+      color: #fca5a5;
+      min-height: 1.1em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
+    }
+
+    .form-control.invalid {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+
+    .form-control.has-suffix {
+      padding-right: 48px;
+    }
+
+    .input-icon-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .input-icon-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    /* Portal Status Segmented Control */
+    .portal-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .portal-toggle-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .portal-toggle-btn[aria-pressed="true"].open-state {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald-border);
+    }
+
+    .portal-toggle-btn[aria-pressed="true"].closed-state {
+      background: var(--crimson-soft);
+      color: #fca5a5;
+      border: 1px solid var(--crimson-border);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #070b14;
+      font-weight: 700;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px -6px rgba(234, 179, 8, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-blue {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: #93c5fd;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.22);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    /* ==========================================================================
+       8. GPS GEOFENCE PANEL
+       ========================================================================== */
+    .coords-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    @media (min-width: 520px) {
+      .coords-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .coord-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .coord-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .coord-value {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .checkbox-card {
+      margin-top: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .amber-banner {
+      margin-top: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .amber-banner[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       9. QR CODE & POSTER GENERATOR
+       ========================================================================== */
+    .qr-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .qr-layout {
+        grid-template-columns: auto 1fr;
+      }
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 4px solid rgba(234, 179, 8, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      width: 232px;
+      height: 232px;
+    }
+
+    #qrCodeContainer {
+      width: 192px;
+      height: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrCodeContainer img,
+    #qrCodeContainer canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .qr-fallback {
+      color: #111827;
+      font-size: 0.8rem;
+      text-align: center;
+      font-weight: 600;
+      padding: 12px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-3);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .meta-item-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-item-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .url-preview-box {
+      margin-top: var(--space-3);
+      padding: var(--space-3);
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+    }
+
+    /* ==========================================================================
+       10. KPI ANALYTICS CARDS
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .kpi-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-badge.gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary);
+    }
+
+    .kpi-badge.blue {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+    }
+
+    .kpi-badge.emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .kpi-badge.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       11. ATTENDANCE TOOLBAR, SEARCH, FILTERS & TABLE
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    @media (min-width: 960px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      flex: 1;
+    }
+
+    @media (min-width: 600px) {
+      .filter-controls {
+        grid-template-columns: 1.5fr 1fr 1fr auto;
+      }
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .records-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .demo-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .demo-indicator[hidden] {
+      display: none;
+    }
+
+    /* Desktop Table / Mobile Cards */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.45);
+    }
+
+    .attendance-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .attendance-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: inherit;
+      font-weight: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      min-height: 32px;
+    }
+
+    .sort-btn:hover {
+      color: var(--gold-primary);
+    }
+
+    .attendance-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .attendance-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .attendance-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge-verified {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .badge-rejected {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: #fca5a5;
+    }
+
+    .badge-disabled {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+    }
+
+    .badge-demo-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      margin-left: 6px;
+    }
+
+    /* Mobile Card Presentation (< 768px) */
+    @media (max-width: 767px) {
+      .table-wrap {
+        border: none;
+        background: transparent;
+        overflow-x: visible;
+      }
+
+      .attendance-table thead {
+        display: none;
+      }
+
+      .attendance-table,
+      .attendance-table tbody,
+      .attendance-table tr,
+      .attendance-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .attendance-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+
+      .attendance-table tbody tr {
+        background: rgba(7, 11, 20, 0.65);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .attendance-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: right;
+      }
+
+      .attendance-table td:last-child {
+        border-bottom: none;
+      }
+
+      .attendance-table td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+    }
+
+    .empty-state {
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.35);
+    }
+
+    .empty-state-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: var(--space-2);
+    }
+
+    .empty-state-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       12. DANGER ZONE & FOOTER
+       ========================================================================== */
+    .danger-card {
+      border-color: var(--crimson-border);
+      background: linear-gradient(155deg, rgba(239, 68, 68, 0.07) 0%, rgba(17, 24, 39, 0.9) 60%);
+    }
+
+    .danger-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .danger-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: var(--space-4) var(--space-2) var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .app-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .app-footer a:hover {
+      color: var(--gold-primary);
+    }
+
+    /* ==========================================================================
+       13. MODALS & TOAST NOTIFICATIONS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      z-index: 1000;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      padding: var(--space-5);
+    }
+
+    @media (min-width: 640px) {
+      .modal-dialog {
+        padding: var(--space-6);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: var(--space-4);
+      right: var(--space-4);
+      left: var(--space-4);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      pointer-events: none;
+    }
+
+    @media (min-width: 520px) {
+      .toast-container {
+        left: auto;
+        width: 380px;
+      }
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      animation: toastSlideIn 180ms ease-out;
+    }
+
+    .toast.success { border-left-color: var(--emerald); }
+    .toast.error { border-left-color: var(--crimson); }
+    .toast.warning { border-left-color: var(--amber); }
+    .toast.info { border-left-color: var(--blue); }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-close {
+      color: var(--text-muted);
+      min-width: 28px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .toast-close:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. EXECUTIVE DASHBOARD HEADER -->
+    <header class="exec-header" aria-label="Executive Dashboard Header">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">CF</div>
+        <div class="brand-text">
+          <div class="brand-kicker">ATTENDANCE MANAGEMENT SYSTEM</div>
+          <h1 class="brand-title">The Commerce Forum</h1>
+          <p class="brand-subtitle">Siddharth College of Arts, Science &amp; Commerce (Buddha Bhavan)</p>
+        </div>
+      </div>
+
+      <div class="header-status-group" aria-label="Live System Status Indicators">
+        <div class="status-pill" id="headerDatePill" title="Current Local Date">
+          <span class="mono" id="headerDateText">--</span>
+        </div>
+        <div class="status-pill closed" id="headerPortalStatusPill" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="headerPortalStatusText">CLOSED</span>
+        </div>
+        <div class="status-pill demo" id="headerSyncPill" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="headerSyncText">DEMO — LOCAL STORAGE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. EVENT CONTROL OVERVIEW & STAGE DISPLAY PIN -->
+    <section class="section-grid-2" aria-label="Event Configuration and Stage PIN">
+      <!-- Event Configuration Panel -->
+      <article class="card" aria-labelledby="eventConfigHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="eventConfigHeading">Event Configuration Panel</h2>
+              <p class="card-subtitle">Configure academic event details, Anti-Proxy PIN, and portal access.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="newEventBtn" title="Reset form to create a fresh event">New Event</button>
+        </div>
+
+        <form id="eventConfigForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="eventNameInput">Program / Event Name</label>
+              <input class="form-control" type="text" id="eventNameInput" maxlength="120" placeholder="e.g., Annual Commerce Seminar 2026" required />
+              <div class="form-error" id="eventNameError" aria-live="polite"></div>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="form-group">
+                <label class="form-label" for="eventDateInput">Event Date</label>
+                <input class="form-control mono" type="date" id="eventDateInput" required />
+                <div class="form-error" id="eventDateError" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventRadiusInput">GPS Verification Radius (meters)</label>
+                <input class="form-control mono" type="number" id="eventRadiusInput" min="10" max="5000" step="1" value="100" required />
+                <div class="form-error" id="eventRadiusError" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="form-group">
+                <label class="form-label" for="eventPinInput">
+                  <span>Four-Digit Anti-Proxy PIN</span>
+                  <button type="button" class="form-hint" id="generatePinBtn" style="color: var(--gold-primary); font-weight: 600;">Generate PIN</button>
+                </label>
+                <div class="input-wrap">
+                  <input class="form-control mono has-suffix" type="password" inputmode="numeric" id="eventPinInput" autocomplete="off" placeholder="4 numeric digits" aria-describedby="pinHelpText" required />
+                  <button type="button" class="input-icon-btn" id="togglePinVisibilityBtn" aria-label="Show PIN" aria-pressed="false">
+                    <svg id="pinEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="form-hint" id="pinHelpText">Exactly 4 numeric digits (0–9).</span>
+                <div class="form-error" id="eventPinError" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Portal Status</span>
+                <div class="portal-toggle-group" role="group" aria-label="Portal Status Control">
+                  <button type="button" class="portal-toggle-btn open-state" id="portalOpenBtn" aria-pressed="false">LIVE — OPEN</button>
+                  <button type="button" class="portal-toggle-btn closed-state" id="portalClosedBtn" aria-pressed="true">CLOSED</button>
+                </div>
+                <span class="form-hint" id="portalStatusHelper">PORTAL CLOSED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-gold btn-full" id="saveActivateBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              SAVE &amp; ACTIVATE EVENT
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Anti-Proxy Stage Display PIN Card -->
+      <article class="card stage-pin-card" aria-labelledby="stagePinHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="stagePinHeading">Anti-Proxy PIN Display</h2>
+              <p class="card-subtitle">Live stage reference synchronized with saved event configuration.</p>
+            </div>
+          </div>
+          <span class="status-pill closed" id="stagePortalBadge">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="stagePortalBadgeText">PORTAL CLOSED</span>
+          </span>
+        </div>
+
+        <div class="stage-pin-top">
+          <div class="stage-event-meta">
+            <div class="stage-event-name" id="stageEventName">No Saved Event Yet</div>
+            <div class="stage-event-date mono" id="stageEventDate">Date: Not configured</div>
+          </div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);" id="stageEventId">ID: --</div>
+        </div>
+
+        <div class="stage-pin-box">
+          <div class="stage-pin-label">ACTIVE STAGE PIN</div>
+          <div class="stage-pin-digits" id="stagePinDigits" aria-live="polite">----</div>
+          <div class="stage-pin-actions">
+            <button type="button" class="btn btn-secondary" id="copyPinBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy PIN
+            </button>
+            <button type="button" class="btn btn-blue" id="openFirebaseModalBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              CONFIGURE FIREBASE SYNC
+            </button>
+          </div>
+        </div>
+
+        <div class="storage-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Data is stored in this browser's <span class="mono">localStorage</span> (device-specific). Base64URL event links encode configuration for <span class="mono">index.html</span> and are not encrypted.</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. HALL GPS GEOFENCE & QR GENERATOR -->
+    <section class="section-grid-equal" aria-label="GPS Geofence and QR Code Generator">
+      <!-- Hall GPS Geofence Configuration -->
+      <article class="card" aria-labelledby="gpsConfigHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="gpsConfigHeading">Hall GPS Geofence Configuration</h2>
+              <p class="card-subtitle">Capture Buddha Bhavan hall coordinates and verify student proximity.</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-blue btn-full" id="captureGpsBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          CAPTURE MY CURRENT HALL LOCATION
+        </button>
+
+        <div class="coords-grid">
+          <div class="coord-tile">
+            <div class="coord-label">Latitude</div>
+            <div class="coord-value" id="gpsLatDisplay">--</div>
+          </div>
+          <div class="coord-tile">
+            <div class="coord-label">Longitude</div>
+            <div class="coord-value" id="gpsLngDisplay">--</div>
+          </div>
+          <div class="coord-tile">
+            <div class="coord-label">GPS Accuracy</div>
+            <div class="coord-value" id="gpsAccuracyDisplay">--</div>
+          </div>
+        </div>
+
+        <div class="form-hint" id="gpsCaptureStatus" style="margin-top: 10px;" aria-live="polite">
+          Status: Awaiting hall coordinate capture. Browser geolocation requires HTTPS or localhost.
+        </div>
+
+        <label class="checkbox-card" for="remoteTestModeCheckbox">
+          <input type="checkbox" id="remoteTestModeCheckbox" />
+          <div>
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">Disable GPS Lock (Remote Test Mode)</div>
+            <div class="form-hint">Allows testing or remote attendance without hall geofence enforcement.</div>
+          </div>
+        </label>
+
+        <div class="amber-banner" id="gpsWarningBanner" hidden role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Remote Test Mode Active:</strong> GPS verification is disabled. Save &amp; Activate Event to update the QR URL.</span>
+        </div>
+      </article>
+
+      <!-- QR Code & Poster Generator -->
+      <article class="card" aria-labelledby="qrHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="qrHeading">QR Code &amp; Poster Generator</h2>
+              <p class="card-subtitle">Active event QR generated strictly from saved configuration.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-layout">
+          <div class="qr-frame">
+            <div id="qrCodeContainer" aria-label="Student Attendance Event QR Code">
+              <div class="qr-fallback">Save an event to generate QR</div>
+            </div>
+          </div>
+
+          <div style="min-width: 0;">
+            <div class="meta-strip">
+              <div>
+                <div class="meta-item-label">Active Event</div>
+                <div class="meta-item-value" id="qrMetaName">--</div>
+              </div>
+              <div>
+                <div class="meta-item-label">Event Date</div>
+                <div class="meta-item-value mono" id="qrMetaDate">--</div>
+              </div>
+              <div>
+                <div class="meta-item-label">GPS Lock</div>
+                <div class="meta-item-value" id="qrMetaGps">--</div>
+              </div>
+              <div>
+                <div class="meta-item-label">GPS Radius</div>
+                <div class="meta-item-value mono" id="qrMetaRadius">--</div>
+              </div>
+              <div>
+                <div class="meta-item-label">Portal Status</div>
+                <div class="meta-item-value" id="qrMetaStatus">--</div>
+              </div>
+            </div>
+
+            <div class="url-preview-box" id="studentUrlPreview" title="Encoded Student Portal URL">
+              Save event configuration to generate student portal URL.
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-gold" id="downloadPosterBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                DOWNLOAD HD QR POSTER (PNG)
+              </button>
+              <button type="button" class="btn btn-secondary" id="previewStudentBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                PREVIEW STUDENT FORM
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. LIVE ATTENDANCE ANALYTICS (EXACTLY 4 KPI CARDS) -->
+    <section aria-label="Live Attendance Analytics">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">TOTAL COUNT</div>
+            <div class="kpi-value" id="kpiTotalCount">0</div>
+            <div class="kpi-sub">All recorded entries</div>
+          </div>
+          <div class="kpi-badge gold" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">FY B.COM.</div>
+            <div class="kpi-value" id="kpiFyCount">0</div>
+            <div class="kpi-sub">First Year students</div>
+          </div>
+          <div class="kpi-badge blue" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">SY B.COM.</div>
+            <div class="kpi-value" id="kpiSyCount">0</div>
+            <div class="kpi-sub">Second Year students</div>
+          </div>
+          <div class="kpi-badge emerald" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div>
+            <div class="kpi-label">TY B.COM.</div>
+            <div class="kpi-value" id="kpiTyCount">0</div>
+            <div class="kpi-sub">Third Year students</div>
+          </div>
+          <div class="kpi-badge amber" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ATTENDANCE RECORDS TABLE -->
+    <section class="card" aria-labelledby="recordsHeading">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon emerald" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <h2 class="card-title" id="recordsHeading">Attendance Records</h2>
+            <p class="card-subtitle">Search, filter, sort, test with demo records, and export Excel-safe CSV.</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="addDemoRecordBtn">+ ADD DEMO TEST RECORD</button>
+          <button type="button" class="btn btn-emerald" id="exportCsvBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            EXPORT EXCEL (CSV)
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-controls">
+          <label class="sr-only" for="searchInput">Search by student name or roll number</label>
+          <input class="form-control" type="search" id="searchInput" placeholder="Search by Student Name or Roll No..." />
+
+          <label class="sr-only" for="classFilterSelect">Filter by class</label>
+          <select class="form-control" id="classFilterSelect">
+            <option value="ALL">All Classes</option>
+            <option value="FY">FY B.Com.</option>
+            <option value="SY">SY B.Com.</option>
+            <option value="TY">TY B.Com.</option>
+          </select>
+
+          <label class="sr-only" for="gpsFilterSelect">Filter by GPS status</label>
+          <select class="form-control" id="gpsFilterSelect">
+            <option value="ALL">All GPS Status</option>
+            <option value="VERIFIED">GPS Verified</option>
+            <option value="REJECTED">GPS Rejected</option>
+            <option value="DISABLED">GPS Disabled</option>
+          </select>
+
+          <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="records-meta-bar">
+        <span id="recordsCountText">Showing 0 of 0 records</span>
+        <span class="demo-indicator" id="demoDataBadge" hidden>DEMO DATA PRESENT (NOT REAL ATTENDANCE)</span>
+      </div>
+
+      <div class="table-wrap" id="tableContainer">
+        <table class="attendance-table" id="attendanceTable">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" data-sort="rollNo">Roll No. <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="studentName">Student Name <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="className">Class / Division <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="timestamp">Timestamp <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="gpsStatus">GPS Status <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="gpsDistance">GPS Distance <span class="sort-ind" aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="emptyStateBox" hidden>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="empty-state-title" id="emptyStateTitle">No attendance records yet</div>
+        <div class="empty-state-desc" id="emptyStateDesc">Use "+ ADD DEMO TEST RECORD" to test analytics or wait for student submissions.</div>
+      </div>
+    </section>
+
+    <!-- 6. DANGER ZONE / DEMO DATA RESET -->
+    <section class="card danger-card" aria-labelledby="dangerZoneHeading">
+      <div class="danger-content">
+        <div class="card-title-group">
+          <div class="card-icon crimson" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h2 class="card-title" id="dangerZoneHeading">Danger Zone — Scoped Demo Reset</h2>
+            <p class="card-subtitle">Removes demo attendance records and demo device-lock keys. Active event configuration is preserved by default.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger" id="openResetModalBtn">RESET DEMO DATA &amp; DEVICE LOCK</button>
+      </div>
+    </section>
+
+    <!-- 7. DEVELOPER ATTRIBUTION FOOTER -->
+    <footer class="app-footer">
+      <a href="https://wa.me/919372503446?text=Hi%20Aryan%2C%20I%20saw%20the%20Commerce%20Forum%20attendance%20portal%20and%20want%20to%20build%20a%20website." target="_blank" rel="noopener noreferrer">
+        Designed &amp; Developed by Aryan Pagare (ARYXWEB) • Want a custom website? Chat on WhatsApp →
+      </a>
+    </footer>
+  </div>
+
+  <!-- FIREBASE CONFIGURATION MODAL -->
+  <div class="modal-backdrop" id="firebaseModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="firebaseModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="firebaseModalTitle">Firebase Cloud Sync Configuration</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="firebaseModalBackdrop" aria-label="Close Firebase Configuration Modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="storage-notice" style="margin-top: 0; margin-bottom: 16px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Firebase is intended for future multi-device synchronization with Firebase Authentication and Firestore security rules. Saving credentials here prepares local config only; live sync requires an active Firebase SDK integration.</span>
+      </div>
+
+      <div class="form-hint" id="firebaseModalStatus" style="margin-bottom: 14px; font-weight: 600; color: #fcd34d;">
+        Current Mode: DEMO MODE — LOCAL STORAGE ONLY
+      </div>
+
+      <form id="firebaseConfigForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fbApiKey">Firebase API Key</label>
+          <div class="input-wrap">
+            <input class="form-control mono has-suffix" type="password" id="fbApiKey" autocomplete="off" placeholder="AIza..." />
+            <button type="button" class="input-icon-btn" id="toggleFbApiKeyBtn" aria-label="Show API Key" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" for="fbAuthDomain">Auth Domain</label>
+            <input class="form-control mono" type="text" id="fbAuthDomain" placeholder="project.firebaseapp.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbProjectId">Project ID</label>
+            <input class="form-control mono" type="text" id="fbProjectId" placeholder="commerce-forum-id" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbDatabaseUrl">Database URL</label>
+          <input class="form-control mono" type="url" id="fbDatabaseUrl" placeholder="https://project-default-rtdb.firebaseio.com" />
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" for="fbStorageBucket">Storage Bucket</label>
+            <input class="form-control mono" type="text" id="fbStorageBucket" placeholder="project.appspot.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbMessagingSenderId">Messaging Sender ID</label>
+            <input class="form-control mono" type="text" id="fbMessagingSenderId" placeholder="1234567890" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fbAppId">App ID</label>
+          <input class="form-control mono" type="text" id="fbAppId" placeholder="1:1234567890:web:abcdef" />
+        </div>
+
+        <div class="btn-row" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" data-close-modal="firebaseModalBackdrop">Close</button>
+          <button type="submit" class="btn btn-gold">Save Firebase Config</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCOPED RESET CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="resetModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="resetModalTitle">Confirm Demo Data Reset</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="resetModalBackdrop" aria-label="Close Reset Confirmation Dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;">
+        This scoped reset will permanently delete:
+      </p>
+      <ul style="margin-left: 18px; margin-bottom: 16px; font-size: 0.85rem; color: var(--text-primary); display: flex; flex-direction: column; gap: 6px;">
+        <li>All demo test attendance records (<span class="mono" id="resetDemoCountText">0</span> records)</li>
+        <li>Demo device-lock state stored in this browser</li>
+      </ul>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+        Your active event configuration, real non-demo records, and unrelated browser storage entries will remain untouched.
+      </p>
+
+      <label class="checkbox-card" for="alsoResetEventCheckbox" style="margin-top: 0; margin-bottom: 16px;">
+        <input type="checkbox" id="alsoResetEventCheckbox" />
+        <span style="font-size: 0.82rem; color: var(--text-secondary);">Also clear active event configuration</span>
+      </label>
+
+      <div class="btn-row" style="justify-content: flex-end; margin-top: 0;">
+        <button type="button" class="btn btn-secondary" data-close-modal="resetModalBackdrop">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Confirm Scoped Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST REGION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================================================================
+         1. CONSTANTS & STORAGE KEYS
+         ======================================================================== */
+      const STORAGE_KEYS = Object.freeze({
+        EVENT_CONFIG: 'commerceForum_eventConfig',
+        ATTENDANCE_RECORDS: 'commerceForum_attendanceRecords',
+        FIREBASE_CONFIG: 'commerceForum_firebaseConfig',
+        STORAGE_VERSION: 'commerceForum_storageVersion',
+        DEVICE_LOCK: 'commerceForum_deviceLock'
+      });
+
+      const CURRENT_STORAGE_VERSION = '1.0.0';
+
+      const SAMPLE_STUDENTS = [
+        { name: 'Aarav Deshmukh', className: 'FY', division: 'A', rollPrefix: 'FY' },
+        { name: 'Sneha Kulkarni', className: 'SY', division: 'B', rollPrefix: 'SY' },
+        { name: 'Rohan Sawant', className: 'TY', division: 'A', rollPrefix: 'TY' },
+        { name: 'Priya Nair', className: 'FY', division: 'C', rollPrefix: 'FY' },
+        { name: 'Siddharth Jadhav', className: 'SY', division: 'A', rollPrefix: 'SY' },
+        { name: 'Ananya Patwardhan', className: 'TY', division: 'B', rollPrefix: 'TY' },
+        { name: 'Omkar Shinde', className: 'FY', division: 'B', rollPrefix: 'FY' },
+        { name: 'Meera Iyer', className: 'SY', division: 'C', rollPrefix: 'SY' },
+        { name: 'Karan Malhotra', className: 'TY', division: 'C', rollPrefix: 'TY' }
+      ];
+
+      /* ========================================================================
+         2. APPLICATION STATE
+         ======================================================================== */
+      const state = {
+        savedConfig: null,
+        draftStatus: 'CLOSED',
+        draftLat: null,
+        draftLng: null,
+        draftAccuracy: null,
+        draftGpsLock: true,
+        records: [],
+        sortField: 'timestamp',
+        sortDirection: 'desc',
+        lastFocusedBeforeModal: null
+      };
+
+      /* ========================================================================
+         3. DOM REFERENCES
+         ======================================================================== */
+      const dom = {
+        headerDateText: document.getElementById('headerDateText'),
+        headerPortalStatusPill: document.getElementById('headerPortalStatusPill'),
+        headerPortalStatusText: document.getElementById('headerPortalStatusText'),
+        headerSyncPill: document.getElementById('headerSyncPill'),
+        headerSyncText: document.getElementById('headerSyncText'),
+
+        eventConfigForm: document.getElementById('eventConfigForm'),
+        newEventBtn: document.getElementById('newEventBtn'),
+        eventNameInput: document.getElementById('eventNameInput'),
+        eventDateInput: document.getElementById('eventDateInput'),
+        eventRadiusInput: document.getElementById('eventRadiusInput'),
+        eventPinInput: document.getElementById('eventPinInput'),
+        generatePinBtn: document.getElementById('generatePinBtn'),
+        togglePinVisibilityBtn: document.getElementById('togglePinVisibilityBtn'),
+        portalOpenBtn: document.getElementById('portalOpenBtn'),
+        portalClosedBtn: document.getElementById('portalClosedBtn'),
+        portalStatusHelper: document.getElementById('portalStatusHelper'),
+        saveActivateBtn: document.getElementById('saveActivateBtn'),
+
+        eventNameError: document.getElementById('eventNameError'),
+        eventDateError: document.getElementById('eventDateError'),
+        eventRadiusError: document.getElementById('eventRadiusError'),
+        eventPinError: document.getElementById('eventPinError'),
+
+        stagePortalBadge: document.getElementById('stagePortalBadge'),
+        stagePortalBadgeText: document.getElementById('stagePortalBadgeText'),
+        stageEventName: document.getElementById('stageEventName'),
+        stageEventDate: document.getElementById('stageEventDate'),
+        stageEventId: document.getElementById('stageEventId'),
+        stagePinDigits: document.getElementById('stagePinDigits'),
+        copyPinBtn: document.getElementById('copyPinBtn'),
+
+        captureGpsBtn: document.getElementById('captureGpsBtn'),
+        gpsLatDisplay: document.getElementById('gpsLatDisplay'),
+        gpsLngDisplay: document.getElementById('gpsLngDisplay'),
+        gpsAccuracyDisplay: document.getElementById('gpsAccuracyDisplay'),
+        gpsCaptureStatus: document.getElementById('gpsCaptureStatus'),
+        remoteTestModeCheckbox: document.getElementById('remoteTestModeCheckbox'),
+        gpsWarningBanner: document.getElementById('gpsWarningBanner'),
+
+        qrCodeContainer: document.getElementById('qrCodeContainer'),
+        qrMetaName: document.getElementById('qrMetaName'),
+        qrMetaDate: document.getElementById('qrMetaDate'),
+        qrMetaGps: document.getElementById('qrMetaGps'),
+        qrMetaRadius: document.getElementById('qrMetaRadius'),
+        qrMetaStatus: document.getElementById('qrMetaStatus'),
+        studentUrlPreview: document.getElementById('studentUrlPreview'),
+        downloadPosterBtn: document.getElementById('downloadPosterBtn'),
+        previewStudentBtn: document.getElementById('previewStudentBtn'),
+
+        kpiTotalCount: document.getElementById('kpiTotalCount'),
+        kpiFyCount: document.getElementById('kpiFyCount'),
+        kpiSyCount: document.getElementById('kpiSyCount'),
+        kpiTyCount: document.getElementById('kpiTyCount'),
+
+        searchInput: document.getElementById('searchInput'),
+        classFilterSelect: document.getElementById('classFilterSelect'),
+        gpsFilterSelect: document.getElementById('gpsFilterSelect'),
+        clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+        recordsCountText: document.getElementById('recordsCountText'),
+        demoDataBadge: document.getElementById('demoDataBadge'),
+        tableContainer: document.getElementById('tableContainer'),
+        attendanceTableBody: document.getElementById('attendanceTableBody'),
+        emptyStateBox: document.getElementById('emptyStateBox'),
+        emptyStateTitle: document.getElementById('emptyStateTitle'),
+        emptyStateDesc: document.getElementById('emptyStateDesc'),
+
+        addDemoRecordBtn: document.getElementById('addDemoRecordBtn'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+
+        openFirebaseModalBtn: document.getElementById('openFirebaseModalBtn'),
+        firebaseModalBackdrop: document.getElementById('firebaseModalBackdrop'),
+        firebaseModalStatus: document.getElementById('firebaseModalStatus'),
+        firebaseConfigForm: document.getElementById('firebaseConfigForm'),
+        fbApiKey: document.getElementById('fbApiKey'),
+        toggleFbApiKeyBtn: document.getElementById('toggleFbApiKeyBtn'),
+        fbAuthDomain: document.getElementById('fbAuthDomain'),
+        fbProjectId: document.getElementById('fbProjectId'),
+        fbDatabaseUrl: document.getElementById('fbDatabaseUrl'),
+        fbStorageBucket: document.getElementById('fbStorageBucket'),
+        fbMessagingSenderId: document.getElementById('fbMessagingSenderId'),
+        fbAppId: document.getElementById('fbAppId'),
+
+        openResetModalBtn: document.getElementById('openResetModalBtn'),
+        resetModalBackdrop: document.getElementById('resetModalBackdrop'),
+        resetDemoCountText: document.getElementById('resetDemoCountText'),
+        alsoResetEventCheckbox: document.getElementById('alsoResetEventCheckbox'),
+        confirmResetBtn: document.getElementById('confirmResetBtn'),
+
+        toastContainer: document.getElementById('toastContainer')
+      };
+
+      /* ========================================================================
+         4. STORAGE LAYER
+         ======================================================================== */
+      function getStoredData(key, fallback = null) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (raw === null) return fallback;
+          return JSON.parse(raw);
+        } catch (err) {
+          console.error(`Storage read error for "${key}":`, err);
+          return fallback;
+        }
+      }
+
+      function setStoredData(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return { ok: true };
+        } catch (err) {
+          const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22);
+          return {
+            ok: false,
+            error: isQuota
+              ? 'Browser storage quota exceeded. Export CSV and reset old demo data.'
+              : 'Unable to save to localStorage in this browser environment.'
+          };
+        }
+      }
+
+      function removeStoredData(key) {
+        try {
+          window.localStorage.removeItem(key);
+          return true;
+        } catch (err) {
+          console.error(`Storage remove error for "${key}":`, err);
+          return false;
+        }
+      }
+
+      /* ========================================================================
+         5. UTILITIES, VALIDATION & CRYPTO HELPERS
+         ======================================================================== */
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.setAttribute('role', 'status');
+
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'toast-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', () => toast.remove());
+
+        toast.append(msgSpan, closeBtn);
+        dom.toastContainer.appendChild(toast);
+
+        window.setTimeout(() => {
+          if (toast.isConnected) toast.remove();
+        }, 4500);
+      }
+
+      function generateEventId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return `cf-${window.crypto.randomUUID().slice(0, 12)}`;
+        }
+        return `cf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function generateSecurePin() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return String(arr[0] % 10000).padStart(4, '0');
+        }
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function getTodayISODate() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'Not configured';
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (Number.isNaN(dt.getTime())) return isoDate;
+        return dt.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function formatTimestamp(isoString) {
+        const dt = new Date(isoString);
+        if (Number.isNaN(dt.getTime())) return 'Invalid time';
+        return dt.toLocaleString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function calculateHaversineDistance(lat1, lng1, lat2, lng2) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const R = 6371000;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.round(R * c);
+      }
+
+      function validateEventConfig(cfg) {
+        const errors = {};
+        if (!cfg || typeof cfg !== 'object') {
+          return { valid: false, errors: { general: 'Configuration object is invalid.' } };
+        }
+
+        const name = typeof cfg.name === 'string' ? cfg.name.trim() : '';
+        if (!name) {
+          errors.name = 'Program / Event Name is required.';
+        } else if (name.length > 120) {
+          errors.name = 'Event name must be 120 characters or fewer.';
+        }
+
+        const date = typeof cfg.date === 'string' ? cfg.date.trim() : '';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          errors.date = 'Enter a valid event date.';
+        } else {
+          const [y, m, d] = date.split('-').map(Number);
+          const parsed = new Date(y, m - 1, d);
+          if (parsed.getFullYear() !== y || parsed.getMonth() !== m - 1 || parsed.getDate() !== d) {
+            errors.date = 'The selected calendar date is invalid.';
+          }
+        }
+
+        const pin = typeof cfg.pin === 'string' ? cfg.pin.trim() : '';
+        if (!/^\d{4}$/.test(pin)) {
+          errors.pin = 'Anti-Proxy PIN must be exactly 4 numeric digits (0–9).';
+        }
+
+        const radius = Number(cfg.radius);
+        if (!Number.isFinite(radius) || radius <= 0 || radius > 50000) {
+          errors.radius = 'GPS radius must be a positive number (1–50000 meters).';
+        }
+
+        if (cfg.status !== 'OPEN' && cfg.status !== 'CLOSED') {
+          errors.status = 'Portal status must be OPEN or CLOSED.';
+        }
+
+        const gpsLock = Boolean(cfg.gpsLock);
+        if (gpsLock) {
+          const lat = Number(cfg.lat);
+          const lng = Number(cfg.lng);
+          if (
+            cfg.lat === null || cfg.lng === null ||
+            !Number.isFinite(lat) || !Number.isFinite(lng) ||
+            lat < -90 || lat > 90 || lng < -180 || lng > 180
+          ) {
+            errors.gps = 'Valid hall GPS coordinates are required when GPS Lock is enabled.';
+          }
+        }
+
+        return { valid: Object.keys(errors).length === 0, errors };
+      }
+
+      function validateAttendanceRecord(rec) {
+        if (!rec || typeof rec !== 'object') return false;
+        if (!rec.recordId || !rec.rollNo || !rec.studentName) return false;
+        if (!['FY', 'SY', 'TY'].includes(rec.className)) return false;
+        if (!['VERIFIED', 'REJECTED', 'DISABLED'].includes(rec.gpsStatus)) return false;
+        return true;
+      }
+
+      /* ========================================================================
+         6. BASE64URL ENCODING & URL SYNCHRONIZATION
+         ======================================================================== */
+      function encodeEventConfig(configObj) {
+        const json = JSON.stringify(configObj);
+        const bytes = new TextEncoder().encode(json);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeEventConfig(encoded) {
+        if (typeof encoded !== 'string' || !encoded.trim()) return null;
+        try {
+          let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4 !== 0) base64 += '=';
+          const binary = atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i += 1) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const json = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(json);
+          const check = validateEventConfig(parsed);
+          return check.valid ? parsed : null;
+        } catch (err) {
+          console.error('Failed to decode eventConfig:', err);
+          return null;
+        }
+      }
+
+      function getBaseStudentEntryUrl() {
+        const { protocol, origin, pathname } = window.location;
+        if (protocol === 'http:' || protocol === 'https:') {
+          const dir = pathname.substring(0, pathname.lastIndexOf('/') + 1);
+          return `${origin}${dir}index.html`;
+        }
+        return null;
+      }
+
+      function buildStudentPortalURL(configObj) {
+        if (!configObj) return null;
+        const encoded = encodeEventConfig(configObj);
+        const base = getBaseStudentEntryUrl();
+        const url = base ? new URL(base) : new URL('index.html', 'https://example.invalid/');
+        url.searchParams.set('eventConfig', encoded);
+        return base ? url.toString() : `index.html?${url.searchParams.toString()}`;
+      }
+
+      /* ========================================================================
+         7. EVENT CONFIGURATION MANAGEMENT
+         ======================================================================== */
+      function clearFormErrors() {
+        dom.eventNameError.textContent = '';
+        dom.eventDateError.textContent = '';
+        dom.eventRadiusError.textContent = '';
+        dom.eventPinError.textContent = '';
+        dom.eventNameInput.classList.remove('invalid');
+        dom.eventDateInput.classList.remove('invalid');
+        dom.eventRadiusInput.classList.remove('invalid');
+        dom.eventPinInput.classList.remove('invalid');
+      }
+
+      function setPortalToggleUI(status) {
+        state.draftStatus = status === 'OPEN' ? 'OPEN' : 'CLOSED';
+        const isOpen = state.draftStatus === 'OPEN';
+        dom.portalOpenBtn.setAttribute('aria-pressed', String(isOpen));
+        dom.portalClosedBtn.setAttribute('aria-pressed', String(!isOpen));
+        dom.portalStatusHelper.textContent = isOpen ? 'LIVE — ACCEPTING ATTENDANCE' : 'PORTAL CLOSED';
+        dom.portalStatusHelper.style.color = isOpen ? '#6ee7b7' : '#fca5a5';
+      }
+
+      function updateGpsDisplayUI() {
+        dom.gpsLatDisplay.textContent = state.draftLat !== null ? Number(state.draftLat).toFixed(6) : '--';
+        dom.gpsLngDisplay.textContent = state.draftLng !== null ? Number(state.draftLng).toFixed(6) : '--';
+        dom.gpsAccuracyDisplay.textContent = state.draftAccuracy !== null ? `±${Math.round(state.draftAccuracy)} m` : '--';
+        dom.remoteTestModeCheckbox.checked = !state.draftGpsLock;
+        dom.gpsWarningBanner.hidden = state.draftGpsLock;
+      }
+
+      function loadEventConfig() {
+        const stored = getStoredData(STORAGE_KEYS.EVENT_CONFIG, null);
+        if (stored && validateEventConfig(stored).valid) {
+          state.savedConfig = stored;
+          dom.eventNameInput.value = stored.name;
+          dom.eventDateInput.value = stored.date;
+          dom.eventRadiusInput.value = String(stored.radius);
+          dom.eventPinInput.value = stored.pin;
+          state.draftLat = stored.lat;
+          state.draftLng = stored.lng;
+          state.draftAccuracy = null;
+          state.draftGpsLock = Boolean(stored.gpsLock);
+          setPortalToggleUI(stored.status);
+          dom.gpsCaptureStatus.textContent =
+            stored.lat !== null && stored.lng !== null
+              ? 'Status: Loaded saved hall coordinates.'
+              : 'Status: No hall coordinates saved yet.';
+        } else {
+          if (stored !== null) {
+            removeStoredData(STORAGE_KEYS.EVENT_CONFIG);
+            showToast('Corrupted saved event configuration was cleared.', 'warning');
+          }
+          state.savedConfig = null;
+          dom.eventNameInput.value = '';
+          dom.eventDateInput.value = getTodayISODate();
+          dom.eventRadiusInput.value = '100';
+          dom.eventPinInput.value = generateSecurePin();
+          state.draftLat = null;
+          state.draftLng = null;
+          state.draftAccuracy = null;
+          state.draftGpsLock = true;
+          setPortalToggleUI('CLOSED');
+        }
+        updateGpsDisplayUI();
+        updateDashboardStatus();
+        updateStagePinCard();
+        generateQRCode();
+      }
+
+      function startNewEventDraft() {
+        clearFormErrors();
+        state.savedConfig = null;
+        dom.eventNameInput.value = '';
+        dom.eventDateInput.value = getTodayISODate();
+        dom.eventRadiusInput.value = '100';
+        dom.eventPinInput.value = generateSecurePin();
+        state.draftGpsLock = true;
+        setPortalToggleUI('CLOSED');
+        updateGpsDisplayUI();
+        showToast('Prepared a new event draft with a fresh 4-digit PIN. Save to activate.', 'info');
+      }
+
+      function saveEventConfig(event) {
+        event.preventDefault();
+        clearFormErrors();
+
+        const candidate = {
+          eventId: state.savedConfig ? state.savedConfig.eventId : generateEventId(),
+          name: dom.eventNameInput.value.trim(),
+          date: dom.eventDateInput.value.trim(),
+          pin: dom.eventPinInput.value.trim(),
+          status: state.draftStatus,
+          lat: state.draftLat !== null ? Number(Number(state.draftLat).toFixed(6)) : null,
+          lng: state.draftLng !== null ? Number(Number(state.draftLng).toFixed(6)) : null,
+          radius: Number(dom.eventRadiusInput.value),
+          gpsLock: Boolean(state.draftGpsLock)
+        };
+
+        const result = validateEventConfig(candidate);
+        if (!result.valid) {
+          if (result.errors.name) {
+            dom.eventNameError.textContent = result.errors.name;
+            dom.eventNameInput.classList.add('invalid');
+          }
+          if (result.errors.date) {
+            dom.eventDateError.textContent = result.errors.date;
+            dom.eventDateInput.classList.add('invalid');
+          }
+          if (result.errors.radius) {
+            dom.eventRadiusError.textContent = result.errors.radius;
+            dom.eventRadiusInput.classList.add('invalid');
+          }
+          if (result.errors.pin) {
+            dom.eventPinError.textContent = result.errors.pin;
+            dom.eventPinInput.classList.add('invalid');
+          }
+          if (result.errors.gps) {
+            showToast(result.errors.gps, 'error');
+          } else {
+            showToast('Please fix the highlighted validation errors before saving.', 'error');
+          }
+          return;
+        }
+
+        const saved = setStoredData(STORAGE_KEYS.EVENT_CONFIG, candidate);
+        if (!saved.ok) {
+          showToast(saved.error, 'error');
+          return;
+        }
+
+        state.savedConfig = candidate;
+        updateDashboardStatus();
+        updateStagePinCard();
+        generateQRCode();
+        showToast(
+          candidate.status === 'OPEN'
+            ? 'Event saved and portal is now LIVE — accepting attendance.'
+            : 'Event configuration saved (Portal is CLOSED).',
+          'success'
+        );
+      }
+
+      function updateDashboardStatus() {
+        const now = new Date();
+        dom.headerDateText.textContent = now.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        const isOpen = Boolean(state.savedConfig && state.savedConfig.status === 'OPEN');
+        dom.headerPortalStatusPill.className = `status-pill ${isOpen ? 'open' : 'closed'}`;
+        dom.headerPortalStatusText.textContent = isOpen ? 'LIVE — ACCEPTING' : 'CLOSED';
+
+        // Never fake Firebase connection; localStorage mode unless a genuine SDK connection exists
+        dom.headerSyncPill.className = 'status-pill demo';
+        dom.headerSyncText.textContent = 'DEMO — LOCAL STORAGE';
+      }
+
+      function updateStagePinCard() {
+        const cfg = state.savedConfig;
+        if (!cfg) {
+          dom.stageEventName.textContent = 'No Saved Event Yet';
+          dom.stageEventDate.textContent = 'Date: Not configured';
+          dom.stageEventId.textContent = 'ID: --';
+          dom.stagePinDigits.textContent = '----';
+          dom.stagePortalBadge.className = 'status-pill closed';
+          dom.stagePortalBadgeText.textContent = 'PORTAL CLOSED';
+          return;
+        }
+
+        const isOpen = cfg.status === 'OPEN';
+        dom.stageEventName.textContent = cfg.name;
+        dom.stageEventDate.textContent = `Date: ${formatDisplayDate(cfg.date)}`;
+        dom.stageEventId.textContent = `ID: ${cfg.eventId}`;
+        dom.stagePinDigits.textContent = cfg.pin;
+        dom.stagePortalBadge.className = `status-pill ${isOpen ? 'open' : 'closed'}`;
+        dom.stagePortalBadgeText.textContent = isOpen ? 'LIVE — ACCEPTING ATTENDANCE' : 'PORTAL CLOSED';
+      }
+
+      async function copyActivePin() {
+        if (!state.savedConfig || !state.savedConfig.pin) {
+          showToast('Save an event first to generate an active PIN.', 'warning');
+          return;
+        }
+
+        const pin = state.savedConfig.pin;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(pin);
+            showToast(`PIN ${pin} copied to clipboard.`, 'success');
+            return;
+          }
+          const ta = document.createElement('textarea');
+          ta.value = pin;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) {
+            showToast(`PIN ${pin} copied to clipboard.`, 'success');
+          } else {
+            showToast('Clipboard copy failed. Please copy the PIN manually.', 'error');
+          }
+        } catch (err) {
+          showToast('Clipboard access unavailable. Copy the PIN manually from the stage card.', 'error');
+        }
+      }
+
+      /* ========================================================================
+         8. HALL GPS GEOFENCE CONTROL
+         ======================================================================== */
+      function captureHallLocation() {
+        if (!window.isSecureContext && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+          const msg = 'Geolocation requires a secure context (HTTPS or localhost).';
+          dom.gpsCaptureStatus.textContent = `Status: ${msg}`;
+          showToast(msg, 'error');
+          return;
+        }
+
+        if (!('geolocation' in navigator)) {
+          const msg = 'Geolocation is not supported by this browser.';
+          dom.gpsCaptureStatus.textContent = `Status: ${msg}`;
+          showToast(msg, 'error');
+          return;
+        }
+
+        dom.captureGpsBtn.disabled = true;
+        dom.gpsCaptureStatus.textContent = 'Status: Capturing high-accuracy hall coordinates...';
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            dom.captureGpsBtn.disabled = false;
+            state.draftLat = Number(position.coords.latitude.toFixed(6));
+            state.draftLng = Number(position.coords.longitude.toFixed(6));
+            state.draftAccuracy = position.coords.accuracy;
+            updateGpsDisplayUI();
+            dom.gpsCaptureStatus.textContent = `Status: Captured (±${Math.round(position.coords.accuracy)} m accuracy — accuracy is signal uncertainty, not distance to hall).`;
+            showToast('Hall GPS coordinates captured. Click Save & Activate Event to apply.', 'success');
+          },
+          (error) => {
+            dom.captureGpsBtn.disabled = false;
+            let message = 'Unable to capture GPS location.';
+            if (error.code === error.PERMISSION_DENIED) {
+              message = 'GPS permission denied. Enable location access in browser settings.';
+            } else if (error.code === error.POSITION_UNAVAILABLE) {
+              message = 'GPS position unavailable. Move near a window or enable device location.';
+            } else if (error.code === error.TIMEOUT) {
+              message = 'GPS request timed out (15s). Please try again.';
+            }
+            dom.gpsCaptureStatus.textContent = `Status: ${message}`;
+            showToast(message, 'error');
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+      }
+
+      /* ========================================================================
+         9. QR CODE & HD POSTER GENERATOR
+         ======================================================================== */
+      function generateQRCode() {
+        const cfg = state.savedConfig;
+        dom.qrCodeContainer.textContent = '';
+
+        if (!cfg) {
+          const msg = document.createElement('div');
+          msg.className = 'qr-fallback';
+          msg.textContent = 'Save an event to generate QR';
+          dom.qrCodeContainer.appendChild(msg);
+
+          dom.qrMetaName.textContent = '--';
+          dom.qrMetaDate.textContent = '--';
+          dom.qrMetaGps.textContent = '--';
+          dom.qrMetaRadius.textContent = '--';
+          dom.qrMetaStatus.textContent = '--';
+          dom.studentUrlPreview.textContent = 'Save event configuration to generate student portal URL.';
+          return;
+        }
+
+        const portalUrl = buildStudentPortalURL(cfg);
+        dom.qrMetaName.textContent = cfg.name;
+        dom.qrMetaDate.textContent = formatDisplayDate(cfg.date);
+        dom.qrMetaGps.textContent = cfg.gpsLock ? 'Enabled' : 'Disabled (Test Mode)';
+        dom.qrMetaRadius.textContent = `${cfg.radius} m`;
+        dom.qrMetaStatus.textContent = cfg.status === 'OPEN' ? 'LIVE — OPEN' : 'CLOSED';
+        dom.studentUrlPreview.textContent = portalUrl;
+
+        if (typeof window.QRCode !== 'function') {
+          const errBox = document.createElement('div');
+          errBox.className = 'qr-fallback';
+          errBox.textContent = 'QR library unavailable (offline or CDN blocked).';
+          dom.qrCodeContainer.appendChild(errBox);
+          showToast('QRCode.js CDN unavailable. Check internet connection.', 'warning');
+          return;
+        }
+
+        try {
+          new window.QRCode(dom.qrCodeContainer, {
+            text: portalUrl,
+            width: 192,
+            height: 192,
+            colorDark: '#070b14',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+        } catch (err) {
+          const errBox = document.createElement('div');
+          errBox.className = 'qr-fallback';
+          errBox.textContent = 'QR generation failed.';
+          dom.qrCodeContainer.appendChild(errBox);
+          showToast('Failed to render QR code.', 'error');
+        }
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(/\s+/);
+        let line = '';
+        let currentY = y;
+        for (let i = 0; i < words.length; i += 1) {
+          const testLine = line ? `${line} ${words[i]}` : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            ctx.fillText(line, x, currentY);
+            line = words[i];
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) ctx.fillText(line, x, currentY);
+        return currentY;
+      }
+
+      function getQRDrawableSource() {
+        const canvas = dom.qrCodeContainer.querySelector('canvas');
+        if (canvas) return Promise.resolve(canvas);
+        const img = dom.qrCodeContainer.querySelector('img');
+        if (!img) return Promise.reject(new Error('QR artwork not rendered.'));
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve(img);
+        return new Promise((resolve, reject) => {
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('QR image failed to load.'));
+        });
+      }
+
+      async function generateHDPoster() {
+        if (!state.savedConfig) {
+          showToast('Save an event configuration before downloading the HD QR poster.', 'warning');
+          return;
+        }
+
+        let qrSource;
+        try {
+          qrSource = await getQRDrawableSource();
+        } catch (err) {
+          showToast('QR code is not ready yet. Ensure QR library loaded and event is saved.', 'error');
+          return;
+        }
+
+        const cfg = state.savedConfig;
+        const poster = document.createElement('canvas');
+        poster.width = 1200;
+        poster.height = 1600;
+        const ctx = poster.getContext('2d');
+        if (!ctx) {
+          showToast('Canvas 2D context unavailable in this browser.', 'error');
+          return;
+        }
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 1200, 1600);
+        bgGrad.addColorStop(0, '#070b14');
+        bgGrad.addColorStop(1, '#0b1220');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1200, 1600);
+
+        // Subtle gold border frame
+        ctx.strokeStyle = 'rgba(234, 179, 8, 0.5)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, 1128, 1528);
+
+        // Emblem
+        const emblemGrad = ctx.createLinearGradient(540, 88, 660, 208);
+        emblemGrad.addColorStop(0, '#f59e0b');
+        emblemGrad.addColorStop(1, '#ca8a04');
+        ctx.fillStyle = emblemGrad;
+        ctx.beginPath();
+        ctx.roundRect(545, 88, 110, 110, 24);
+        ctx.fill();
+
+        ctx.fillStyle = '#070b14';
+        ctx.font = '800 46px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CF', 600, 145);
+
+        // Institution Header
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#eab308';
+        ctx.font = '700 22px Inter, system-ui, sans-serif';
+        ctx.fillText('THE COMMERCE FORUM', 600, 248);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 28px Inter, system-ui, sans-serif';
+        ctx.fillText('Siddharth College of Arts, Science & Commerce (Buddha Bhavan)', 600, 292);
+
+        // Event Name & Date
+        ctx.fillStyle = '#eab308';
+        ctx.font = '800 44px Inter, system-ui, sans-serif';
+        const lastY = wrapCanvasText(ctx, cfg.name, 600, 382, 1000, 54);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 26px "JetBrains Mono", monospace';
+        ctx.fillText(`EVENT DATE: ${formatDisplayDate(cfg.date).toUpperCase()}`, 600, lastY + 52);
+
+        // White QR Card (strictly square aspect ratio)
+        const qrCardSize = 620;
+        const qrCardX = (1200 - qrCardSize) / 2;
+        const qrCardY = lastY + 95;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(qrCardX, qrCardY, qrCardSize, qrCardSize, 28);
+        ctx.fill();
+
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        const qrInnerSize = 520;
+        const qrInnerX = qrCardX + (qrCardSize - qrInnerSize) / 2;
+        const qrInnerY = qrCardY + (qrCardSize - qrInnerSize) / 2;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(qrSource, qrInnerX, qrInnerY, qrInnerSize, qrInnerSize);
+        ctx.imageSmoothingEnabled = true;
+
+        // 3-Step Student Instructions
+        const stepsY = qrCardY + qrCardSize + 74;
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 26px Inter, system-ui, sans-serif';
+        ctx.fillText('STUDENT ATTENDANCE INSTRUCTIONS', 600, stepsY);
+
+        ctx.textAlign = 'left';
+        ctx.font = '500 24px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+        const steps = [
+          '1. Scan the QR code using your smartphone.',
+          '2. Enter your required attendance details and Anti-Proxy PIN.',
+          '3. Allow location access when GPS verification is enabled.'
+        ];
+        steps.forEach((step, idx) => {
+          ctx.fillText(step, 160, stepsY + 54 + idx * 44);
+        });
+
+        // Subtle Developer Credit
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 20px Inter, system-ui, sans-serif';
+        ctx.fillText('QR & Attendance System by Aryan Pagare | ARYXWEB', 600, 1515);
+
+        try {
+          const dataUrl = poster.toDataURL('image/png');
+          const safeName = cfg.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event';
+          const link = document.createElement('a');
+          link.href = dataUrl;
+          link.download = `CF-Poster-${safeName}-${cfg.date}.png`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          showToast('HD QR Poster (1200×1600 PNG) downloaded.', 'success');
+        } catch (err) {
+          showToast('Unable to export poster image.', 'error');
+        }
+      }
+
+      function openStudentPreview() {
+        if (!state.savedConfig) {
+          showToast('Save an event configuration before previewing the student form.', 'warning');
+          return;
+        }
+        const base = getBaseStudentEntryUrl();
+        if (!base) {
+          showToast('Cannot resolve hosted index.html URL in a local file:// environment. Serve via HTTP/HTTPS to preview.', 'warning');
+          return;
+        }
+        const url = buildStudentPortalURL(state.savedConfig);
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          showToast('Popup blocked by browser. Allow popups for this site to preview index.html.', 'warning');
+        }
+      }
+
+      /* ========================================================================
+         10. ATTENDANCE RECORDS, ANALYTICS & CSV EXPORT
+         ======================================================================== */
+      function loadAttendanceRecords() {
+        const stored = getStoredData(STORAGE_KEYS.ATTENDANCE_RECORDS, []);
+        if (!Array.isArray(stored)) {
+          state.records = [];
+          showToast('Corrupted attendance records data was reset.', 'warning');
+          setStoredData(STORAGE_KEYS.ATTENDANCE_RECORDS, []);
+        } else {
+          state.records = stored.filter(validateAttendanceRecord);
+        }
+        updateAnalytics();
+        renderAttendanceTable();
+      }
+
+      function addDemoAttendanceRecord() {
+        const sample = SAMPLE_STUDENTS[Math.floor(Math.random() * SAMPLE_STUDENTS.length)];
+        const existingRolls = new Set(state.records.map((r) => `${r.className}-${r.rollNo}`));
+        let rollNum = Math.floor(101 + Math.random() * 199);
+        let rollNo = `${sample.rollPrefix}${rollNum}`;
+        let guard = 0;
+        while (existingRolls.has(`${sample.className}-${rollNo}`) && guard < 50) {
+          rollNum += 1;
+          rollNo = `${sample.rollPrefix}${rollNum}`;
+          guard += 1;
+        }
+
+        const gpsModes = ['VERIFIED', 'VERIFIED', 'VERIFIED', 'REJECTED', 'DISABLED'];
+        const gpsStatus = gpsModes[Math.floor(Math.random() * gpsModes.length)];
+        let gpsDistance = null;
+        if (gpsStatus === 'VERIFIED') gpsDistance = Math.floor(4 + Math.random() * 55);
+        if (gpsStatus === 'REJECTED') gpsDistance = Math.floor(140 + Math.random() * 480);
+
+        const record = {
+          recordId: `demo-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+          studentId: `STU-${rollNo}`,
+          rollNo,
+          studentName: sample.name,
+          className: sample.className,
+          division: sample.division,
+          timestamp: new Date().toISOString(),
+          gpsStatus,
+          latitude: state.savedConfig && state.savedConfig.lat ? state.savedConfig.lat : null,
+          longitude: state.savedConfig && state.savedConfig.lng ? state.savedConfig.lng : null,
+          gpsDistance,
+          eventId: state.savedConfig ? state.savedConfig.eventId : 'unassigned-demo-event',
+          isDemo: true
+        };
+
+        const nextRecords = [record, ...state.records];
+        const saved = setStoredData(STORAGE_KEYS.ATTENDANCE_RECORDS, nextRecords);
+        if (!saved.ok) {
+          showToast(saved.error, 'error');
+          return;
+        }
+
+        state.records = nextRecords;
+        updateAnalytics();
+        renderAttendanceTable();
+        showToast(`Demo record added: ${record.studentName} (${record.rollNo}).`, 'success');
+      }
+
+      function updateAnalytics() {
+        let fy = 0;
+        let sy = 0;
+        let ty = 0;
+        for (const rec of state.records) {
+          if (rec.className === 'FY') fy += 1;
+          else if (rec.className === 'SY') sy += 1;
+          else if (rec.className === 'TY') ty += 1;
+        }
+        dom.kpiTotalCount.textContent = String(state.records.length);
+        dom.kpiFyCount.textContent = String(fy);
+        dom.kpiSyCount.textContent = String(sy);
+        dom.kpiTyCount.textContent = String(ty);
+
+        const hasDemo = state.records.some((r) => Boolean(r.isDemo));
+        dom.demoDataBadge.hidden = !hasDemo;
+      }
+
+      function filterAttendanceRecords() {
+        const query = dom.searchInput.value.trim().toLowerCase();
+        const classVal = dom.classFilterSelect.value;
+        const gpsVal = dom.gpsFilterSelect.value;
+
+        const filtered = state.records.filter((rec) => {
+          const matchesQuery =
+            !query ||
+            rec.studentName.toLowerCase().includes(query) ||
+            rec.rollNo.toLowerCase().includes(query);
+          const matchesClass = classVal === 'ALL' || rec.className === classVal;
+          const matchesGps = gpsVal === 'ALL' || rec.gpsStatus === gpsVal;
+          return matchesQuery && matchesClass && matchesGps;
+        });
+
+        filtered.sort((a, b) => {
+          const dir = state.sortDirection === 'asc' ? 1 : -1;
+          let va = a[state.sortField];
+          let vb = b[state.sortField];
+          if (state.sortField === 'gpsDistance') {
+            va = va === null || va === undefined ? Number.MAX_SAFE_INTEGER : Number(va);
+            vb = vb === null || vb === undefined ? Number.MAX_SAFE_INTEGER : Number(vb);
+            return (va - vb) * dir;
+          }
+          if (state.sortField === 'timestamp') {
+            return (new Date(va).getTime() - new Date(vb).getTime()) * dir;
+          }
+          return String(va || '').localeCompare(String(vb || ''), undefined, { numeric: true }) * dir;
+        });
+
+        return filtered;
+      }
+
+      function renderAttendanceTable() {
+        const filtered = filterAttendanceRecords();
+        dom.recordsCountText.textContent = `Showing ${filtered.length} of ${state.records.length} records`;
+
+        dom.attendanceTableBody.textContent = '';
+
+        if (filtered.length === 0) {
+          dom.tableContainer.hidden = true;
+          dom.emptyStateBox.hidden = false;
+          if (state.records.length === 0) {
+            dom.emptyStateTitle.textContent = 'No attendance records yet';
+            dom.emptyStateDesc.textContent = 'Use "+ ADD DEMO TEST RECORD" to test analytics or wait for student submissions.';
+          } else {
+            dom.emptyStateTitle.textContent = 'No matching records found';
+            dom.emptyStateDesc.textContent = 'Try adjusting your search query or clearing active filters.';
+          }
+          return;
+        }
+
+        dom.tableContainer.hidden = false;
+        dom.emptyStateBox.hidden = true;
+
+        const frag = document.createDocumentFragment();
+        for (const rec of filtered) {
+          const tr = document.createElement('tr');
+
+          const tdRoll = document.createElement('td');
+          tdRoll.setAttribute('data-label', 'Roll No.');
+          tdRoll.className = 'mono';
+          tdRoll.textContent = rec.rollNo;
+
+          const tdName = document.createElement('td');
+          tdName.setAttribute('data-label', 'Student Name');
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = rec.studentName;
+          tdName.appendChild(nameSpan);
+          if (rec.isDemo) {
+            const demoTag = document.createElement('span');
+            demoTag.className = 'badge badge-demo-tag';
+            demoTag.textContent = 'DEMO';
+            tdName.appendChild(demoTag);
+          }
+
+          const tdClass = document.createElement('td');
+          tdClass.setAttribute('data-label', 'Class / Div');
+          tdClass.textContent = `${rec.className} B.Com.${rec.division ? ` — Div ${rec.division}` : ''}`;
+
+          const tdTime = document.createElement('td');
+          tdTime.setAttribute('data-label', 'Timestamp');
+          tdTime.className = 'mono';
+          tdTime.textContent = formatTimestamp(rec.timestamp);
+
+          const tdGps = document.createElement('td');
+          tdGps.setAttribute('data-label', 'GPS Status');
+          const badge = document.createElement('span');
+          if (rec.gpsStatus === 'VERIFIED') {
+            badge.className = 'badge badge-verified';
+            badge.textContent = 'GPS VERIFIED';
+          } else if (rec.gpsStatus === 'REJECTED') {
+            badge.className = 'badge badge-rejected';
+            badge.textContent = 'GPS REJECTED';
+          } else {
+            badge.className = 'badge badge-disabled';
+            badge.textContent = 'GPS DISABLED';
+          }
+          tdGps.appendChild(badge);
+
+          const tdDist = document.createElement('td');
+          tdDist.setAttribute('data-label', 'GPS Distance');
+          tdDist.className = 'mono';
+          tdDist.textContent = rec.gpsDistance !== null && rec.gpsDistance !== undefined ? `${rec.gpsDistance} m` : 'N/A';
+
+          tr.append(tdRoll, tdName, tdClass, tdTime, tdGps, tdDist);
+          frag.appendChild(tr);
+        }
+
+        dom.attendanceTableBody.appendChild(frag);
+      }
+
+      function sanitizeCsvCell(value) {
+        const str = value === null || value === undefined ? '' : String(value);
+        const formulaSafe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+        return `"${formulaSafe.replace(/"/g, '""')}"`;
+      }
+
+      function exportAttendanceCSV() {
+        const dataset = filterAttendanceRecords();
+        if (dataset.length === 0) {
+          showToast('No records in the current view to export.', 'warning');
+          return;
+        }
+
+        const headers = [
+          'Record ID',
+          'Roll No.',
+          'Student Name',
+          'Class',
+          'Division',
+          'Timestamp',
+          'GPS Status',
+          'GPS Distance (m)',
+          'Event ID',
+          'Record Type'
+        ];
+
+        const rows = dataset.map((rec) => [
+          sanitizeCsvCell(rec.recordId),
+          sanitizeCsvCell(rec.rollNo),
+          sanitizeCsvCell(rec.studentName),
+          sanitizeCsvCell(rec.className),
+          sanitizeCsvCell(rec.division || ''),
+          sanitizeCsvCell(formatTimestamp(rec.timestamp)),
+          sanitizeCsvCell(`GPS ${rec.gpsStatus}`),
+          sanitizeCsvCell(rec.gpsDistance !== null && rec.gpsDistance !== undefined ? rec.gpsDistance : 'N/A'),
+          sanitizeCsvCell(rec.eventId || ''),
+          sanitizeCsvCell(rec.isDemo ? 'DEMO' : 'RECORDED')
+        ].join(','));
+
+        const csvContent = `\uFEFF${[headers.map(sanitizeCsvCell).join(','), ...rows].join('\r\n')}`;
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const eventSlug = state.savedConfig
+          ? state.savedConfig.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+          : 'attendance';
+        const dateSlug = state.savedConfig ? state.savedConfig.date : getTodayISODate();
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `CF-${eventSlug}-${dateSlug}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast(`Exported ${dataset.length} filtered record(s) to Excel-compatible CSV.`, 'success');
+      }
+
+      /* ========================================================================
+         11. MODALS: FIREBASE & SCOPED DEMO RESET
+         ======================================================================== */
+      function openModal(backdropEl) {
+        state.lastFocusedBeforeModal = document.activeElement;
+        backdropEl.hidden = false;
+        const firstInput = backdropEl.querySelector('input, button:not(.modal-close-btn)');
+        if (firstInput) firstInput.focus();
+      }
+
+      function closeModal(backdropEl) {
+        backdropEl.hidden = true;
+        if (state.lastFocusedBeforeModal && typeof state.lastFocusedBeforeModal.focus === 'function') {
+          state.lastFocusedBeforeModal.focus();
+        }
+      }
+
+      function openFirebaseModal() {
+        const stored = getStoredData(STORAGE_KEYS.FIREBASE_CONFIG, {});
+        dom.fbApiKey.value = stored.apiKey || '';
+        dom.fbAuthDomain.value = stored.authDomain || '';
+        dom.fbProjectId.value = stored.projectId || '';
+        dom.fbDatabaseUrl.value = stored.databaseUrl || '';
+        dom.fbStorageBucket.value = stored.storageBucket || '';
+        dom.fbMessagingSenderId.value = stored.messagingSenderId || '';
+        dom.fbAppId.value = stored.appId || '';
+        openModal(dom.firebaseModalBackdrop);
+      }
+
+      function saveFirebaseConfig(event) {
+        event.preventDefault();
+        const cfg = {
+          apiKey: dom.fbApiKey.value.trim(),
+          authDomain: dom.fbAuthDomain.value.trim(),
+          projectId: dom.fbProjectId.value.trim(),
+          databaseUrl: dom.fbDatabaseUrl.value.trim(),
+          storageBucket: dom.fbStorageBucket.value.trim(),
+          messagingSenderId: dom.fbMessagingSenderId.value.trim(),
+          appId: dom.fbAppId.value.trim()
+        };
+
+        if (!cfg.apiKey || !cfg.projectId || !cfg.appId) {
+          showToast('API Key, Project ID, and App ID are required to save Firebase configuration.', 'error');
+          return;
+        }
+
+        const saved = setStoredData(STORAGE_KEYS.FIREBASE_CONFIG, cfg);
+        if (!saved.ok) {
+          showToast(saved.error, 'error');
+          return;
+        }
+
+        dom.firebaseModalStatus.textContent =
+          'Config saved locally. Status remains DEMO MODE — LOCAL STORAGE ONLY until Firebase SDK is integrated.';
+        showToast('Firebase configuration saved locally (Demo Mode remains active).', 'info');
+        closeModal(dom.firebaseModalBackdrop);
+      }
+
+      function openResetModal() {
+        const demoCount = state.records.filter((r) => Boolean(r.isDemo)).length;
+        dom.resetDemoCountText.textContent = String(demoCount);
+        dom.alsoResetEventCheckbox.checked = false;
+        openModal(dom.resetModalBackdrop);
+      }
+
+      function resetDemoData() {
+        const nonDemoRecords = state.records.filter((r) => !r.isDemo);
+        const saved = setStoredData(STORAGE_KEYS.ATTENDANCE_RECORDS, nonDemoRecords);
+        if (!saved.ok) {
+          showToast(saved.error, 'error');
+          return;
+        }
+        state.records = nonDemoRecords;
+        removeStoredData(STORAGE_KEYS.DEVICE_LOCK);
+
+        if (dom.alsoResetEventCheckbox.checked) {
+          removeStoredData(STORAGE_KEYS.EVENT_CONFIG);
+          loadEventConfig();
+        }
+
+        updateAnalytics();
+        renderAttendanceTable();
+        closeModal(dom.resetModalBackdrop);
+        showToast('Scoped reset completed: demo records and demo device-lock data removed.', 'success');
+      }
+
+      /* ========================================================================
+         12. EVENT LISTENERS & INITIALIZATION
+         ======================================================================== */
+      function bindEvents() {
+        dom.eventConfigForm.addEventListener('submit', saveEventConfig);
+        dom.newEventBtn.addEventListener('click', startNewEventDraft);
+
+        dom.generatePinBtn.addEventListener('click', () => {
+          dom.eventPinInput.value = generateSecurePin();
+          dom.eventPinError.textContent = '';
+          dom.eventPinInput.classList.remove('invalid');
+          showToast('Generated a new 4-digit Anti-Proxy PIN.', 'info');
+        });
+
+        dom.togglePinVisibilityBtn.addEventListener('click', () => {
+          const isHidden = dom.eventPinInput.type === 'password';
+          dom.eventPinInput.type = isHidden ? 'text' : 'password';
+          dom.togglePinVisibilityBtn.setAttribute('aria-pressed', String(isHidden));
+          dom.togglePinVisibilityBtn.setAttribute('aria-label', isHidden ? 'Hide PIN' : 'Show PIN');
+        });
+
+        dom.portalOpenBtn.addEventListener('click', () => setPortalToggleUI('OPEN'));
+        dom.portalClosedBtn.addEventListener('click', () => setPortalToggleUI('CLOSED'));
+        dom.copyPinBtn.addEventListener('click', copyActivePin);
+
+        dom.captureGpsBtn.addEventListener('click', captureHallLocation);
+        dom.remoteTestModeCheckbox.addEventListener('change', (e) => {
+          state.draftGpsLock = !e.target.checked;
+          updateGpsDisplayUI();
+        });
+
+        dom.downloadPosterBtn.addEventListener('click', generateHDPoster);
+        dom.previewStudentBtn.addEventListener('click', openStudentPreview);
+
+        dom.addDemoRecordBtn.addEventListener('click', addDemoAttendanceRecord);
+        dom.exportCsvBtn.addEventListener('click', exportAttendanceCSV);
+
+        dom.searchInput.addEventListener('input', renderAttendanceTable);
+        dom.classFilterSelect.addEventListener('change', renderAttendanceTable);
+        dom.gpsFilterSelect.addEventListener('change', renderAttendanceTable);
+        dom.clearFiltersBtn.addEventListener('click', () => {
+          dom.searchInput.value = '';
+          dom.classFilterSelect.value = 'ALL';
+          dom.gpsFilterSelect.value = 'ALL';
+          renderAttendanceTable();
+        });
+
+        document.querySelectorAll('.sort-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const field = btn.dataset.sort;
+            if (state.sortField === field) {
+              state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortField = field;
+              state.sortDirection = 'asc';
+            }
+            renderAttendanceTable();
+          });
+        });
+
+        dom.openFirebaseModalBtn.addEventListener('click', openFirebaseModal);
+        dom.firebaseConfigForm.addEventListener('submit', saveFirebaseConfig);
+        dom.toggleFbApiKeyBtn.addEventListener('click', () => {
+          const isHidden = dom.fbApiKey.type === 'password';
+          dom.fbApiKey.type = isHidden ? 'text' : 'password';
+          dom.toggleFbApiKeyBtn.setAttribute('aria-pressed', String(isHidden));
+        });
+
+        dom.openResetModalBtn.addEventListener('click', openResetModal);
+        dom.confirmResetBtn.addEventListener('click', resetDemoData);
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.closeModal);
+            if (target) closeModal(target);
+          });
+        });
+
+        [dom.firebaseModalBackdrop, dom.resetModalBackdrop].forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop);
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!dom.firebaseModalBackdrop.hidden) closeModal(dom.firebaseModalBackdrop);
+            if (!dom.resetModalBackdrop.hidden) closeModal(dom.resetModalBackdrop);
+          }
+        });
+      }
+
+      function initializeApplication() {
+        setStoredData(STORAGE_KEYS.STORAGE_VERSION, CURRENT_STORAGE_VERSION);
+        bindEvents();
+        loadEventConfig();
+        loadAttendanceRecords();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeApplication);
+      } else {
+        initializeApplication();
+      }
+    })();
+  </script>
+</body>
+</html>
