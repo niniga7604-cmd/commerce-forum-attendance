@@ -9,18 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & CSS CUSTOM PROPERTIES
-       ========================================================================== */
     :root {
       --bg-primary: #eef2f6;
       --bg-secondary: #e2e8f0;
-
       --navy-deep: #0b1120;
       --navy-action: #0f172a;
       --royal-blue: #1d4ed8;
       --gold: #eab308;
-      --gold-soft: rgba(234, 179, 8, 0.14);
 
       --emerald: #059669;
       --emerald-light: #d1fae5;
@@ -49,877 +44,193 @@
       --radius-md: 14px;
       --radius-lg: 20px;
       --radius-full: 9999px;
-
-      --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* ==========================================================================
-       2. RESET & BASE
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
     body {
       font-family: var(--font-sans);
       background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-      color: var(--text-primary);
-      line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      color: var(--text-primary); line-height: 1.5; min-height: 100vh;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
       padding: 16px 12px 36px;
     }
+    @media (min-width: 480px) { body { padding: 24px 16px 48px; } }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    :focus-visible { outline: 2px solid var(--royal-blue); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
 
-    @media (min-width: 480px) {
-      body {
-        padding: 24px 16px 48px;
-      }
-    }
-
-    button, input, select {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--royal-blue);
-      outline-offset: 2px;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ==========================================================================
-       3. CONTAINER & INSTITUTIONAL HEADER
-       ========================================================================== */
-    .portal-shell {
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .portal-shell { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
     .inst-header {
       background: linear-gradient(145deg, var(--navy-deep) 0%, #162036 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.22);
-      border: 1px solid rgba(234, 179, 8, 0.28);
-      position: relative;
-      overflow: hidden;
+      color: #ffffff; border-radius: var(--radius-lg); padding: 18px 18px 16px;
+      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.22); border: 1px solid rgba(234, 179, 8, 0.32);
     }
-
-    .inst-header-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .inst-header-top { display: flex; align-items: center; gap: 12px; }
     .inst-emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%);
-      color: var(--navy-deep);
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.03em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.35);
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%); color: var(--navy-deep);
+      font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .inst-kicker { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .inst-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #ffffff; }
+    .inst-college { font-size: 0.75rem; color: #cbd5e1; margin-top: 2px; }
 
-    .inst-kicker {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .inst-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-
-    .inst-college {
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    .inst-event-bar {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .inst-event-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #f8fafc;
-      word-break: break-word;
-    }
-
-    .inst-event-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-    }
+    .inst-event-bar { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 6px; }
+    .inst-event-name { font-size: 0.95rem; font-weight: 700; color: #ffffff; line-height: 1.35; }
+    .inst-event-subtitle { font-size: 0.76rem; color: #fde68a; line-height: 1.35; }
+    .inst-event-venue { font-size: 0.75rem; color: #cbd5e1; }
+    .inst-event-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 0.75rem; color: #cbd5e1; }
 
     .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: var(--radius-full); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     }
-
-    .header-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
-    .header-badge.live {
-      background: rgba(5, 150, 105, 0.22);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-    }
+    .header-badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .header-badge.live { background: rgba(5, 150, 105, 0.24); border: 1px solid rgba(16, 185, 129, 0.55); color: #6ee7b7; }
     .header-badge.live .dot { background: #10b981; }
-
-    .header-badge.closed {
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
+    .header-badge.closed { background: rgba(220, 38, 38, 0.24); border: 1px solid rgba(239, 68, 68, 0.55); color: #fca5a5; }
     .header-badge.closed .dot { background: #ef4444; }
+    .header-badge.amber { background: rgba(217, 119, 6, 0.24); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .header-badge.amber .dot { background: #f59e0b; }
 
-    .header-badge.neutral {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #e2e8f0;
+    .countdown-banner {
+      margin-top: 8px; padding: 7px 10px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(234, 179, 8, 0.28);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: #f8fafc;
     }
-    .header-badge.neutral .dot { background: var(--gold); }
+    .countdown-val { font-family: var(--font-mono); font-weight: 700; color: #fde047; }
 
-    /* ==========================================================================
-       4. CARDS & STATE SCREENS
-       ========================================================================== */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 20px 18px;
-    }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 20px 18px; }
+    @media (min-width: 480px) { .card { padding: 24px 22px; } }
+    .status-screen { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 4px; }
+    .status-icon-circle { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .status-icon-circle.crimson { background: var(--crimson-light); color: var(--crimson); border: 1px solid var(--crimson-border); }
+    .status-icon-circle.amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .status-icon-circle.navy { background: #e2e8f0; color: var(--navy-deep); }
+    .status-heading { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); }
+    .status-message { font-size: 0.88rem; color: var(--text-secondary); max-width: 38ch; line-height: 1.55; }
 
-    @media (min-width: 480px) {
-      .card {
-        padding: 24px 22px;
-      }
-    }
-
-    .state-screen[hidden] {
-      display: none !important;
-    }
-
-    .status-screen {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 4px;
-    }
-
-    .status-icon-circle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .status-icon-circle.crimson {
-      background: var(--crimson-light);
-      color: var(--crimson);
-      border: 1px solid var(--crimson-border);
-    }
-
-    .status-icon-circle.amber {
-      background: var(--amber-light);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-    }
-
-    .status-icon-circle.navy {
-      background: #e2e8f0;
-      color: var(--navy-deep);
-    }
-
-    .status-heading {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-    }
-
-    .status-message {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      max-width: 36ch;
-    }
-
-    /* ==========================================================================
-       5. GPS VERIFICATION BANNER & DETAILS
-       ========================================================================== */
     .gps-panel {
-      border-radius: var(--radius-md);
-      padding: 14px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border);
+      background: #f8fafc; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px;
     }
+    .gps-panel.verified { background: #ecfdf5; border-color: var(--emerald-border); }
+    .gps-panel.rejected { background: #fef2f2; border-color: var(--crimson-border); }
+    .gps-panel.disabled { background: #fffbeb; border-color: var(--amber-border); }
 
-    .gps-panel.verified {
-      background: #ecfdf5;
-      border-color: var(--emerald-border);
-    }
-
-    .gps-panel.rejected {
-      background: #fef2f2;
-      border-color: var(--crimson-border);
-    }
-
-    .gps-panel.disabled {
-      background: #fffbeb;
-      border-color: var(--amber-border);
-    }
-
-    .gps-pill-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .gps-pill-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .gps-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 5px 10px;
-      border-radius: var(--radius-full);
-      background: #e2e8f0;
-      color: var(--navy-deep);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.04em; padding: 5px 10px; border-radius: var(--radius-full);
+      background: #e2e8f0; color: var(--navy-deep); text-transform: uppercase;
     }
+    .gps-pill.verified { background: var(--emerald-light); color: #065f46; }
+    .gps-pill.rejected { background: var(--crimson-light); color: #991b1b; }
+    .gps-pill.disabled { background: var(--amber-light); color: #92400e; }
 
-    .gps-pill.verified {
-      background: var(--emerald-light);
-      color: #065f46;
-    }
+    .gps-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gps-metric-box { background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .gps-metric-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+    .gps-metric-val { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+    .gps-feedback { font-size: 0.8rem; color: var(--text-secondary); }
+    .gps-feedback.error { color: var(--crimson); font-weight: 600; }
+    .gps-honesty-note { font-size: 0.71rem; color: var(--text-muted); border-top: 1px dashed #cbd5e1; padding-top: 8px; }
 
-    .gps-pill.rejected {
-      background: var(--crimson-light);
-      color: #991b1b;
+    .gps-help-box {
+      background: #ffffff; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px;
+      font-size: 0.77rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px;
     }
+    .gps-help-title { font-weight: 700; color: #991b1b; }
+    .gps-help-list { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
 
-    .gps-pill.disabled {
-      background: var(--amber-light);
-      color: #92400e;
-    }
-
-    .gps-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-
-    .gps-metric-box {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-    }
-
-    .gps-metric-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .gps-metric-val {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-top: 1px;
-    }
-
-    .gps-feedback {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .gps-feedback.error {
-      color: var(--crimson);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       6. FORM CONTROLS & SUMMARY
-       ========================================================================== */
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 360px) {
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .field-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .req-star {
-      color: var(--crimson);
-      margin-left: 2px;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 360px) { .form-row-2 { grid-template-columns: 1fr; } }
+    .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); }
+    .req-star { color: var(--crimson); margin-left: 2px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
 
     .field-control {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text-primary);
-      font-size: 0.9375rem;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text-primary); font-size: 0.9375rem;
     }
+    .field-control:focus { outline: none; border-color: var(--royal-blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14); }
+    .field-control.invalid { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+    .field-control.has-suffix { padding-right: 48px; }
+    .pin-toggle-btn { position: absolute; right: 4px; min-width: 40px; min-height: 40px; border-radius: 8px; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+    .field-error { font-size: 0.75rem; color: var(--crimson); font-weight: 500; }
+    .field-error:empty { display: none; }
 
-    .field-control:hover {
-      border-color: #94a3b8;
-    }
-
-    .field-control:focus {
-      outline: none;
-      border-color: var(--royal-blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-    }
-
-    .field-control.invalid {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
-    }
-
-    .field-control.has-suffix {
-      padding-right: 48px;
-    }
-
-    .pin-toggle-btn {
-      position: absolute;
-      right: 4px;
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 8px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pin-toggle-btn:hover {
-      color: var(--text-primary);
-      background: #f1f5f9;
-    }
-
-    .field-error {
-      font-size: 0.75rem;
-      color: var(--crimson);
-      font-weight: 500;
-      min-height: 1em;
-    }
-
-    .field-error:empty {
-      display: none;
-    }
-
-    /* Pre-Submission Summary */
-    .summary-box {
-      margin-top: 4px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.8rem;
-    }
-
-    .summary-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .summary-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .summary-key {
-      color: var(--text-secondary);
-    }
-
-    .summary-val {
-      font-weight: 600;
-      color: var(--text-primary);
-      text-align: right;
-      word-break: break-word;
-    }
-
-    /* Buttons */
     .btn {
-      min-height: 48px;
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
-      width: 100%;
+      min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--navy-action) 0%, var(--royal-blue) 100%);
-      color: #ffffff;
-      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #ffffff; border: 1px solid rgba(234, 179, 8, 0.45);
       box-shadow: 0 10px 22px rgba(29, 78, 216, 0.22);
     }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
+    .btn-emerald {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #ffffff; border: 1px solid rgba(234, 179, 8, 0.45);
     }
+    .btn-secondary { background: #f1f5f9; color: var(--navy-action); border: 1px solid #cbd5e1; min-height: 44px; font-size: 0.84rem; }
 
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--navy-action);
-      border: 1px solid #cbd5e1;
-      min-height: 44px;
-      font-size: 0.84rem;
-    }
+    .inline-alert { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--crimson-light); border: 1px solid var(--crimson-border); color: #991b1b; font-size: 0.82rem; font-weight: 600; }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: #e2e8f0;
-    }
+    .pass-card { background: #ffffff; border-radius: var(--radius-lg); border: 2px solid var(--emerald); box-shadow: 0 16px 40px rgba(5, 150, 105, 0.16); overflow: hidden; }
+    .pass-header { background: linear-gradient(145deg, #064e3b 0%, #059669 100%); color: #ffffff; padding: 22px 18px 18px; text-align: center; border-bottom: 3px solid var(--gold); }
+    .pass-check-circle { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.16); border: 2px solid var(--gold); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .pass-kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fde68a; }
+    .pass-title { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .pass-college { font-size: 0.76rem; color: #d1fae5; margin-top: 3px; }
+    .pass-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .pass-event-banner { background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; text-align: center; }
+    .pass-event-title { font-size: 0.95rem; font-weight: 700; color: var(--navy-deep); }
+    .pass-event-date { font-size: 0.76rem; color: var(--text-secondary); margin-top: 3px; }
+    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pass-field { background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+    .pass-field.full { grid-column: 1 / -1; }
+    .pass-field-label { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .pass-field-val { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); margin-top: 2px; word-break: break-word; }
+    .pass-gps-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 800; margin-top: 4px; }
+    .pass-gps-badge.verified { background: var(--emerald-light); color: #065f46; }
+    .pass-gps-badge.disabled { background: var(--amber-light); color: #92400e; }
+    .pass-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .pass-actions .btn-full-span { grid-column: 1 / -1; }
 
-    .btn-sm {
-      width: auto;
-      min-height: 40px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-    }
-
-    .inline-alert {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--crimson-light);
-      border: 1px solid var(--crimson-border);
-      color: #991b1b;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .inline-alert[hidden] {
-      display: none;
-    }
-
-    /* ==========================================================================
-       7. VERIFIED DIGITAL ATTENDANCE PASS (EMERALD & GOLD)
-       ========================================================================== */
-    .pass-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 2px solid var(--emerald);
-      box-shadow: 0 16px 40px rgba(5, 150, 105, 0.16);
-      overflow: hidden;
-    }
-
-    .pass-header {
-      background: linear-gradient(145deg, #064e3b 0%, #059669 100%);
-      color: #ffffff;
-      padding: 22px 18px 18px;
-      text-align: center;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .pass-check-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 2px solid var(--gold);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .pass-kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fde68a;
-    }
-
-    .pass-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-top: 2px;
-    }
-
-    .pass-college {
-      font-size: 0.76rem;
-      color: #d1fae5;
-      margin-top: 3px;
-    }
-
-    .pass-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .pass-event-banner {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .pass-event-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy-deep);
-    }
-
-    .pass-event-date {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .pass-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .pass-field {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-    }
-
-    .pass-field.full {
-      grid-column: 1 / -1;
-    }
-
-    .pass-field-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .pass-field-val {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .pass-gps-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.72rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .pass-gps-badge.verified {
-      background: var(--emerald-light);
-      color: #065f46;
-    }
-
-    .pass-gps-badge.disabled {
-      background: var(--amber-light);
-      color: #92400e;
-    }
-
-    .pass-lock-notice {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: #ecfdf5;
-      border: 1px solid var(--emerald-border);
-      color: #065f46;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .pass-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .pass-actions .btn-full-span {
-      grid-column: 1 / -1;
-    }
-
-    /* ==========================================================================
-       8. DEVELOPER ATTRIBUTION CARD (EXACTLY 2 PLACEMENTS)
-       ========================================================================== */
     .aryx-attribution {
-      margin-top: 14px;
-      padding: 9px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: #475569;
+      margin-top: 14px; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; color: #475569;
     }
+    .aryx-name { font-weight: 700; color: #0f172a; }
+    .aryx-link { color: #1d4ed8; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .aryx-link:hover { text-decoration: underline; }
 
-    .aryx-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .aryx-name {
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .aryx-link {
-      color: #1d4ed8;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .aryx-link:hover {
-      text-decoration: underline;
-    }
-
-    /* ==========================================================================
-       9. TOASTS & PRINT STYLESHEET
-       ========================================================================== */
-    .toast-container {
-      position: fixed;
-      bottom: 16px;
-      left: 12px;
-      right: 12px;
-      z-index: 1200;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .toast {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 420px;
-      background: var(--navy-deep);
-      color: #ffffff;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      box-shadow: 0 12px 30px rgba(11, 17, 32, 0.35);
-      border-left: 4px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .toast-container { position: fixed; bottom: 16px; left: 12px; right: 12px; z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+    .toast { pointer-events: auto; width: 100%; max-width: 420px; background: var(--navy-deep); color: #ffffff; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.82rem; box-shadow: 0 12px 30px rgba(11,17,32,0.35); border-left: 4px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .toast.success { border-left-color: #10b981; }
     .toast.error { border-left-color: #ef4444; }
     .toast.warning { border-left-color: #f59e0b; }
-
-    .toast-close {
-      color: #94a3b8;
-      font-size: 1.1rem;
-      min-width: 28px;
-      min-height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .toast-close { color: #94a3b8; font-size: 1.1rem; min-width: 28px; min-height: 28px; }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-      }
-      .inst-header,
-      .pass-actions,
-      .aryx-attribution,
-      .toast-container,
-      #screenInitializing,
-      #screenConfigError,
-      #screenPortalClosed,
-      #screenForm {
-        display: none !important;
-      }
-      .portal-shell {
-        max-width: 100% !important;
-      }
-      .pass-card {
-        box-shadow: none !important;
-        border: 2px solid #059669 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .inst-header, .pass-actions, .aryx-attribution, .toast-container, #screenLoading, #screenOfflineError, #screenPortalClosed, #screenForm { display: none !important; }
+      .pass-card { box-shadow: none !important; border: 2px solid #059669 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <main class="portal-shell">
-    <!-- INSTITUTIONAL HEADER (NEVER CONTAINS DEVELOPER BRANDING) -->
     <header class="inst-header" aria-label="Institution Header">
       <div class="inst-header-top">
         <div class="inst-emblem" aria-hidden="true">CF</div>
@@ -932,68 +243,72 @@
 
       <div class="inst-event-bar" id="headerEventBar" hidden>
         <div class="inst-event-name" id="headerEventName">--</div>
+        <div class="inst-event-subtitle" id="headerEventSubtitle" hidden>--</div>
+        <div class="inst-event-venue" id="headerEventVenue">--</div>
         <div class="inst-event-meta">
           <span class="mono" id="headerEventDate">--</span>
-          <span class="header-badge neutral" id="headerPortalBadge" aria-live="polite">
+          <span class="header-badge amber" id="headerConnectionBadge">
             <span class="dot" aria-hidden="true"></span>
-            <span id="headerPortalBadgeText">CHECKING</span>
+            <span id="headerConnectionText">CONNECTING...</span>
           </span>
+        </div>
+        <div class="countdown-banner" id="countdownBanner" hidden>
+          <span>Attendance Window</span>
+          <span class="countdown-val" id="countdownText">Closes in --:--:--</span>
         </div>
       </div>
     </header>
 
-    <!-- STATE: INITIALIZING -->
-    <section class="card state-screen" id="screenInitializing" aria-live="polite">
+    <section class="card" id="screenLoading" aria-live="polite">
       <div class="status-screen">
         <div class="status-icon-circle navy" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <h2 class="status-heading">Loading Attendance Portal...</h2>
-        <p class="status-message">Validating event configuration and device status.</p>
+        <h2 class="status-heading">Connecting to Attendance Server...</h2>
+        <p class="status-message">Synchronizing live event status and official schedule.</p>
       </div>
     </section>
 
-    <!-- STATE: CONFIGURATION_ERROR / EVENT_NOT_AVAILABLE -->
-    <section class="card state-screen" id="screenConfigError" hidden role="alert">
+    <section class="card" id="screenOfflineError" hidden role="alert">
       <div class="status-screen">
         <div class="status-icon-circle amber" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
-        <h2 class="status-heading" id="configErrorTitle">Event Configuration Unavailable</h2>
-        <p class="status-message" id="configErrorMessage">
-          Please scan the latest official event QR code or reopen the shared event link from your organizer.
-        </p>
+        <h2 class="status-heading" id="offlineErrorTitle">Connection Issue</h2>
+        <p class="status-message" id="offlineErrorMessage">Unable to reach the attendance database. Check your mobile data or Wi-Fi and retry.</p>
+        <button type="button" class="btn btn-primary" id="retryConnectBtn" style="max-width: 240px;">Retry Connection</button>
       </div>
     </section>
 
-    <!-- STATE: PORTAL_CLOSED -->
-    <section class="card state-screen" id="screenPortalClosed" hidden role="status">
+    <section class="card" id="screenPortalClosed" hidden role="status">
       <div class="status-screen">
         <div class="status-icon-circle crimson" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <span class="header-badge closed"><span class="dot" aria-hidden="true"></span> CLOSED</span>
         <h2 class="status-heading">ATTENDANCE PORTAL CLOSED</h2>
-        <p class="status-message">
-          Attendance submissions are currently unavailable for this event. Please contact the Commerce Forum event organizer if you need assistance.
+        <p class="status-message" id="closedMessageText">
+          The attendance window for Menstrual Hygiene &amp; Digital Health Awareness has ended. Submissions are no longer accepted. Please contact The Commerce Forum coordinators in Room No. 34 for assistance.
         </p>
       </div>
     </section>
 
-    <!-- STATE: FORM_READY / GPS STATES / SUBMITTING / SUBMISSION_ERROR -->
-    <section class="card state-screen" id="screenForm" hidden aria-labelledby="formSectionTitle">
-      <h2 class="sr-only" id="formSectionTitle">Student Attendance Submission Form</h2>
+    <section class="card" id="screenForm" hidden aria-labelledby="formTitle">
+      <h2 class="sr-only" id="formTitle">Student Attendance Submission</h2>
 
-      <!-- Layer 3: GPS Geofencing Panel -->
       <div class="gps-panel" id="gpsPanel" aria-live="polite">
         <div class="gps-pill-row">
-          <span class="gps-pill" id="gpsStatusPill">GPS VERIFICATION REQUIRED</span>
-          <button type="button" class="btn btn-secondary btn-sm" id="retryGpsBtn">Recheck GPS</button>
+          <span class="gps-pill" id="gpsStatusPill">LOCATION NOT VERIFIED</span>
         </div>
+
+        <button type="button" class="btn btn-emerald" id="verifyLocationBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Allow &amp; Verify My Location
+        </button>
 
         <div class="gps-metrics" id="gpsMetricsGrid" hidden>
           <div class="gps-metric-box">
-            <div class="gps-metric-label">Distance from Hall</div>
+            <div class="gps-metric-label">Distance from Venue</div>
             <div class="gps-metric-val" id="gpsDistanceVal">--</div>
           </div>
           <div class="gps-metric-box">
@@ -1010,37 +325,39 @@
           </div>
         </div>
 
-        <p class="gps-feedback" id="gpsFeedbackText">Verifying your college hall location...</p>
+        <p class="gps-feedback" id="gpsFeedbackText">Tap "Allow &amp; Verify My Location" to confirm you are inside the venue geofence.</p>
+
+        <div class="gps-help-box" id="gpsHelpBox" hidden>
+          <div class="gps-help-title" id="gpsHelpTitle">Location Troubleshooting</div>
+          <ul class="gps-help-list" id="gpsHelpList"></ul>
+        </div>
+
+        <p class="gps-honesty-note">
+          Note: Browser GPS verifies device-reported proximity to the hall, but is not cryptographic proof of physical presence. Final validation also requires the live stage PIN and database uniqueness checks.
+        </p>
       </div>
 
-      <!-- Student Attendance Form -->
       <form id="attendanceForm" class="form-stack" novalidate>
         <div class="field-group">
-          <label class="field-label" for="studentNameInput">
-            Full Name (As per College ID Card)<span class="req-star" aria-hidden="true">*</span>
-          </label>
-          <input class="field-control" type="text" id="studentNameInput" maxlength="100" autocomplete="name" placeholder="e.g., Aarav Rajesh Deshmukh" required />
-          <div class="field-error" id="studentNameError" aria-live="polite"></div>
+          <label class="field-label" for="studentNameInput">Full Name (As per College ID Card)<span class="req-star">*</span></label>
+          <input class="field-control" type="text" id="studentNameInput" maxlength="100" autocomplete="name" placeholder="Enter your full name" required />
+          <div class="field-error" id="studentNameError"></div>
         </div>
 
         <div class="form-row-2">
           <div class="field-group">
-            <label class="field-label" for="classSelect">
-              Class<span class="req-star" aria-hidden="true">*</span>
-            </label>
+            <label class="field-label" for="classSelect">Class<span class="req-star">*</span></label>
             <select class="field-control" id="classSelect" required>
               <option value="">Select Class</option>
               <option value="FY B.Com.">FY B.Com.</option>
               <option value="SY B.Com.">SY B.Com.</option>
               <option value="TY B.Com.">TY B.Com.</option>
             </select>
-            <div class="field-error" id="classError" aria-live="polite"></div>
+            <div class="field-error" id="classError"></div>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="divisionSelect">
-              Division<span class="req-star" aria-hidden="true">*</span>
-            </label>
+            <label class="field-label" for="divisionSelect">Division<span class="req-star">*</span></label>
             <select class="field-control" id="divisionSelect" required>
               <option value="">Select Division</option>
               <option value="Div A">Div A</option>
@@ -1048,64 +365,33 @@
               <option value="Div C">Div C</option>
               <option value="Div D">Div D</option>
             </select>
-            <div class="field-error" id="divisionError" aria-live="polite"></div>
+            <div class="field-error" id="divisionError"></div>
           </div>
         </div>
 
         <div class="form-row-2">
           <div class="field-group">
-            <label class="field-label" for="rollNoInput">
-              Roll Number<span class="req-star" aria-hidden="true">*</span>
-            </label>
-            <input class="field-control mono" type="text" inputmode="numeric" id="rollNoInput" maxlength="12" placeholder="e.g., 042" required />
-            <div class="field-error" id="rollNoError" aria-live="polite"></div>
+            <label class="field-label" for="rollNoInput">Roll Number<span class="req-star">*</span></label>
+            <input class="field-control mono" type="text" inputmode="numeric" id="rollNoInput" maxlength="12" placeholder="e.g. 042" required />
+            <div class="field-error" id="rollNoError"></div>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="whatsappInput">
-              WhatsApp Number<span class="req-star" aria-hidden="true">*</span>
-            </label>
+            <label class="field-label" for="whatsappInput">WhatsApp Number<span class="req-star">*</span></label>
             <input class="field-control mono" type="tel" inputmode="numeric" id="whatsappInput" maxlength="10" placeholder="10-digit mobile" required />
-            <div class="field-error" id="whatsappError" aria-live="polite"></div>
+            <div class="field-error" id="whatsappError"></div>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="eventPinInput">
-            Live Event PIN (4 Digits)<span class="req-star" aria-hidden="true">*</span>
-          </label>
+          <label class="field-label" for="eventPinInput">Live Stage PIN (4 Digits)<span class="req-star">*</span></label>
           <div class="input-wrap">
-            <input class="field-control mono has-suffix" type="password" inputmode="numeric" id="eventPinInput" maxlength="4" autocomplete="off" placeholder="Enter 4-digit PIN" required />
+            <input class="field-control mono has-suffix" type="password" inputmode="numeric" id="eventPinInput" maxlength="4" autocomplete="off" placeholder="Enter 4-digit PIN announced on stage" required />
             <button type="button" class="pin-toggle-btn" id="togglePinBtn" aria-label="Show PIN" aria-pressed="false">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
-          <div class="field-error" id="eventPinError" aria-live="polite"></div>
-        </div>
-
-        <!-- Pre-Submission Verification Summary -->
-        <div class="summary-box" aria-label="Pre-Submission Verification Summary">
-          <div class="summary-title">Pre-Submission Verification Summary</div>
-          <div class="summary-row">
-            <span class="summary-key">Active Event</span>
-            <span class="summary-val" id="summaryEventName">--</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Event Date</span>
-            <span class="summary-val mono" id="summaryEventDate">--</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Class</span>
-            <span class="summary-val" id="summaryClass">Not selected</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">GPS Status</span>
-            <span class="summary-val" id="summaryGpsStatus">Checking...</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Device Lock</span>
-            <span class="summary-val" id="summaryDeviceLock">Eligible (Not submitted)</span>
-          </div>
+          <div class="field-error" id="eventPinError"></div>
         </div>
 
         <div class="inline-alert" id="formGlobalAlert" hidden role="alert"></div>
@@ -1115,22 +401,20 @@
         </button>
       </form>
 
-      <!-- DEVELOPER ATTRIBUTION LOCATION 1: DIRECTLY BELOW CONFIRM & SUBMIT ATTENDANCE -->
-      <div class="aryx-attribution" aria-label="Developer Attribution">
-        <span class="aryx-text">By <strong class="aryx-name">Aryan Pagare</strong> • ARYXWEB</span>
-        <a class="aryx-link" href="https://wa.me/919372503446?text=Hi%20Aryan%2C%20I%20saw%20the%20Commerce%20Forum%20attendance%20website%20and%20want%20to%20build%20a%20website." target="_blank" rel="noopener noreferrer">Get a Website →</a>
+      <div class="aryx-attribution">
+        <span>Built by <strong class="aryx-name">Aryan Pagare</strong> • ARYXWEB</span>
+        <a class="aryx-link" id="formWhatsappLink" href="https://wa.me/919372503446?text=Hi%20Aryan%2C%20I%20saw%20the%20Commerce%20Forum%20attendance%20portal%20and%20want%20to%20build%20a%20website." target="_blank" rel="noopener noreferrer">Get a Website →</a>
       </div>
     </section>
 
-    <!-- STATE: ATTENDANCE_VERIFIED / DEVICE_ALREADY_SUBMITTED (DIGITAL PASS) -->
-    <section class="state-screen" id="screenVerifiedPass" hidden aria-labelledby="passVerifiedHeading">
+    <section id="screenVerifiedPass" hidden aria-labelledby="passVerifiedHeading">
       <article class="pass-card">
         <div class="pass-header">
           <div class="pass-check-circle" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div class="pass-kicker">The Commerce Forum</div>
-          <h2 class="pass-title" id="passVerifiedHeading">VERIFIED ATTENDANCE</h2>
+          <h2 class="pass-title" id="passVerifiedHeading">VERIFIED ATTENDANCE PASS</h2>
           <p class="pass-college">Siddharth College of Arts, Science &amp; Commerce (Buddha Bhavan)</p>
         </div>
 
@@ -1138,6 +422,7 @@
           <div class="pass-event-banner">
             <div class="pass-event-title" id="passEventName">--</div>
             <div class="pass-event-date mono" id="passEventDate">--</div>
+            <div class="pass-event-date" id="passVenue">--</div>
           </div>
 
           <div class="pass-grid">
@@ -1145,1094 +430,844 @@
               <div class="pass-field-label">Student Name</div>
               <div class="pass-field-val" id="passStudentName">--</div>
             </div>
-
             <div class="pass-field">
               <div class="pass-field-label">Class</div>
               <div class="pass-field-val" id="passClass">--</div>
             </div>
-
             <div class="pass-field">
               <div class="pass-field-label">Division</div>
               <div class="pass-field-val" id="passDivision">--</div>
             </div>
-
             <div class="pass-field">
               <div class="pass-field-label">Roll Number</div>
               <div class="pass-field-val mono" id="passRollNo">--</div>
             </div>
-
             <div class="pass-field">
-              <div class="pass-field-label">Submitted At</div>
+              <div class="pass-field-label">Submission Time (IST)</div>
               <div class="pass-field-val mono" id="passTimestamp">--</div>
             </div>
-
             <div class="pass-field full">
-              <div class="pass-field-label">GPS Verification</div>
-              <div id="passGpsBadge" class="pass-gps-badge verified">GPS VERIFIED</div>
-              <div class="pass-field-val mono" id="passGpsDistance" style="font-size: 0.78rem; margin-top: 4px; color: var(--text-secondary);">--</div>
+              <div class="pass-field-label">Verification Result</div>
+              <div id="passVerificationBadge" class="pass-gps-badge verified">GPS + STAGE PIN VERIFIED</div>
+              <div class="pass-field-val mono" id="passVerificationDetail" style="font-size: 0.78rem; margin-top: 4px; color: var(--text-secondary);">--</div>
             </div>
-
             <div class="pass-field full">
-              <div class="pass-field-label">Unique Record ID</div>
+              <div class="pass-field-label">Attendance Reference ID</div>
               <div class="pass-field-val mono" id="passRecordId">--</div>
             </div>
           </div>
 
-          <div class="pass-lock-notice" id="passLockNotice">
-            Single-Device Lock Active: Attendance already recorded from this phone.
-          </div>
-
           <div class="pass-actions">
-            <button type="button" class="btn btn-secondary" id="copyRecordIdBtn">Copy Record ID</button>
+            <button type="button" class="btn btn-secondary" id="copyRecordIdBtn">Copy Reference ID</button>
             <button type="button" class="btn btn-secondary" id="printPassBtn">Print / Save PDF</button>
-            <button type="button" class="btn btn-primary btn-full-span" id="sharePassBtn">Share Attendance Confirmation</button>
+            <button type="button" class="btn btn-primary btn-full-span" id="sharePassBtn">Share Confirmation</button>
           </div>
         </div>
       </article>
 
-      <!-- DEVELOPER ATTRIBUTION LOCATION 2: DIRECTLY BELOW DIGITAL ATTENDANCE PASS -->
-      <div class="aryx-attribution" aria-label="Developer Attribution">
-        <span class="aryx-text">By <strong class="aryx-name">Aryan Pagare</strong> • ARYXWEB</span>
-        <a class="aryx-link" href="https://wa.me/919372503446?text=Hi%20Aryan%2C%20I%20saw%20the%20Commerce%20Forum%20attendance%20website%20and%20want%20to%20build%20a%20website." target="_blank" rel="noopener noreferrer">Get a Website →</a>
+      <div class="aryx-attribution">
+        <span>Built by <strong class="aryx-name">Aryan Pagare</strong> • ARYXWEB</span>
+        <a class="aryx-link" id="passWhatsappLink" href="https://wa.me/919372503446?text=Hi%20Aryan%2C%20I%20saw%20the%20Commerce%20Forum%20attendance%20portal%20and%20want%20to%20build%20a%20website." target="_blank" rel="noopener noreferrer">Get a Website →</a>
       </div>
     </section>
   </main>
 
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <script>
-    (() => {
-      'use strict';
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getDatabase, ref, onValue, set, get, remove, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
-      /* ========================================================================
-         1. CANONICAL SHARED STORAGE KEYS & CONSTANTS
-         ======================================================================== */
-      const STORAGE_KEYS = Object.freeze({
-        ACTIVE_EVENT: 'cf_admin_active_event_v1',
-        DEMO_RECORDS: 'cf_admin_demo_records_v1',
-        DEVICE_LOCKS: 'cf_student_device_locks_v1',
-        LEGACY_EVENT: 'commerceForum_eventConfig',
-        LEGACY_RECORDS: 'commerceForum_attendanceRecords'
-      });
+    /* ========================================================================
+       1. CENTRALIZED FIREBASE CONFIGURATION (NO ANALYTICS INITIALIZED)
+       ======================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCP0fQzq1gL-BrF8yYWScOvuaGqqVis_g",
+      authDomain: "attendance-sheet-record.firebaseapp.com",
+      databaseURL: "https://attendance-sheet-record-default-rtdb.firebaseio.com",
+      projectId: "attendance-sheet-record",
+      storageBucket: "attendance-sheet-record.firebasestorage.app",
+      messagingSenderId: "1090430425187",
+      appId: "1:1090430425187:web:54a98dfde138e6a843c056",
+      measurementId: "G-GFF9PZLV6Q"
+    };
 
-      const MAX_ACCEPTABLE_GPS_ACCURACY_METERS = 150;
+    const APP_CONFIG = {
+      DEFAULT_EVENT_ID: 'cf-2026-12-01-mhm-digital-health',
+      TIMEZONE: 'Asia/Kolkata',
+      GPS_FRESHNESS_MS: 30000,
+      DEVELOPER_WHATSAPP: '919372503446'
+    };
 
-      const STATES = Object.freeze({
-        INITIALIZING: 'INITIALIZING',
-        CONFIGURATION_ERROR: 'CONFIGURATION_ERROR',
-        EVENT_NOT_AVAILABLE: 'EVENT_NOT_AVAILABLE',
-        PORTAL_CLOSED: 'PORTAL_CLOSED',
-        DEVICE_ALREADY_SUBMITTED: 'DEVICE_ALREADY_SUBMITTED',
-        GPS_CHECKING: 'GPS_CHECKING',
-        GPS_VERIFIED: 'GPS_VERIFIED',
-        GPS_REJECTED: 'GPS_REJECTED',
-        FORM_READY: 'FORM_READY',
-        SUBMITTING: 'SUBMITTING',
-        ATTENDANCE_VERIFIED: 'ATTENDANCE_VERIFIED',
-        SUBMISSION_ERROR: 'SUBMISSION_ERROR'
-      });
+    const GPS_STATES = Object.freeze({
+      IDLE: 'IDLE',
+      DETECTING: 'DETECTING LOCATION',
+      VERIFIED: 'VERIFIED',
+      OUTSIDE: 'OUTSIDE VENUE',
+      DENIED: 'GPS PERMISSION DENIED',
+      UNAVAILABLE: 'LOCATION UNAVAILABLE',
+      LOW_ACCURACY: 'LOW GPS ACCURACY'
+    });
 
-      /* ========================================================================
-         2. APPLICATION STATE
-         ======================================================================== */
-      const state = {
-        appState: STATES.INITIALIZING,
-        eventConfig: null,
-        gps: {
-          status: 'INITIAL', // INITIAL | CHECKING | VERIFIED | REJECTED | ERROR | DISABLED
-          lat: null,
-          lng: null,
-          accuracy: null,
-          distance: null,
-          errorMessage: ''
-        },
-        activePassRecord: null,
-        isSubmitting: false,
-        broadcastChannel: null
-      };
-
-      /* ========================================================================
-         3. DOM REFERENCES
-         ======================================================================== */
-      const dom = {
-        headerEventBar: document.getElementById('headerEventBar'),
-        headerEventName: document.getElementById('headerEventName'),
-        headerEventDate: document.getElementById('headerEventDate'),
-        headerPortalBadge: document.getElementById('headerPortalBadge'),
-        headerPortalBadgeText: document.getElementById('headerPortalBadgeText'),
-
-        screenInitializing: document.getElementById('screenInitializing'),
-        screenConfigError: document.getElementById('screenConfigError'),
-        configErrorTitle: document.getElementById('configErrorTitle'),
-        configErrorMessage: document.getElementById('configErrorMessage'),
-        screenPortalClosed: document.getElementById('screenPortalClosed'),
-        screenForm: document.getElementById('screenForm'),
-        screenVerifiedPass: document.getElementById('screenVerifiedPass'),
-
-        gpsPanel: document.getElementById('gpsPanel'),
-        gpsStatusPill: document.getElementById('gpsStatusPill'),
-        retryGpsBtn: document.getElementById('retryGpsBtn'),
-        gpsMetricsGrid: document.getElementById('gpsMetricsGrid'),
-        gpsDistanceVal: document.getElementById('gpsDistanceVal'),
-        gpsAccuracyVal: document.getElementById('gpsAccuracyVal'),
-        gpsLatVal: document.getElementById('gpsLatVal'),
-        gpsLngVal: document.getElementById('gpsLngVal'),
-        gpsFeedbackText: document.getElementById('gpsFeedbackText'),
-
-        attendanceForm: document.getElementById('attendanceForm'),
-        studentNameInput: document.getElementById('studentNameInput'),
-        classSelect: document.getElementById('classSelect'),
-        divisionSelect: document.getElementById('divisionSelect'),
-        rollNoInput: document.getElementById('rollNoInput'),
-        whatsappInput: document.getElementById('whatsappInput'),
-        eventPinInput: document.getElementById('eventPinInput'),
-        togglePinBtn: document.getElementById('togglePinBtn'),
-
-        studentNameError: document.getElementById('studentNameError'),
-        classError: document.getElementById('classError'),
-        divisionError: document.getElementById('divisionError'),
-        rollNoError: document.getElementById('rollNoError'),
-        whatsappError: document.getElementById('whatsappError'),
-        eventPinError: document.getElementById('eventPinError'),
-
-        summaryEventName: document.getElementById('summaryEventName'),
-        summaryEventDate: document.getElementById('summaryEventDate'),
-        summaryClass: document.getElementById('summaryClass'),
-        summaryGpsStatus: document.getElementById('summaryGpsStatus'),
-        summaryDeviceLock: document.getElementById('summaryDeviceLock'),
-
-        formGlobalAlert: document.getElementById('formGlobalAlert'),
-        submitAttendanceBtn: document.getElementById('submitAttendanceBtn'),
-
-        passEventName: document.getElementById('passEventName'),
-        passEventDate: document.getElementById('passEventDate'),
-        passStudentName: document.getElementById('passStudentName'),
-        passClass: document.getElementById('passClass'),
-        passDivision: document.getElementById('passDivision'),
-        passRollNo: document.getElementById('passRollNo'),
-        passTimestamp: document.getElementById('passTimestamp'),
-        passGpsBadge: document.getElementById('passGpsBadge'),
-        passGpsDistance: document.getElementById('passGpsDistance'),
-        passRecordId: document.getElementById('passRecordId'),
-        passLockNotice: document.getElementById('passLockNotice'),
-        copyRecordIdBtn: document.getElementById('copyRecordIdBtn'),
-        printPassBtn: document.getElementById('printPassBtn'),
-        sharePassBtn: document.getElementById('sharePassBtn'),
-
-        toastContainer: document.getElementById('toastContainer')
-      };
-
-      /* ========================================================================
-         4. STORAGE & NOTIFICATION HELPERS
-         ======================================================================== */
-      function safeReadStorage(key, fallback) {
-        try {
-          const raw = window.localStorage.getItem(key);
-          if (raw === null) return fallback;
-          return JSON.parse(raw);
-        } catch (err) {
-          console.error(`Error reading "${key}":`, err);
-          return fallback;
-        }
+    /* ========================================================================
+       2. STATE & DOM
+       ======================================================================== */
+    const state = {
+      eventId: APP_CONFIG.DEFAULT_EVENT_ID,
+      uid: null,
+      settings: null,
+      pinVerifier: null,
+      portal: { status: 'CLOSED' },
+      countdown: { startTime: '10:00 AM', endTimeMs: 0 },
+      isConnected: false,
+      serverTimeOffsetMs: 0,
+      isSubmitting: false,
+      activePassRecord: null,
+      countdownTimerId: null,
+      unsubscribers: [],
+      gps: {
+        status: GPS_STATES.IDLE,
+        lat: null, lng: null, accuracy: null, distance: null, capturedAtMs: 0
       }
+    };
 
-      function safeWriteStorage(key, value) {
+    const dom = {
+      headerEventBar: document.getElementById('headerEventBar'),
+      headerEventName: document.getElementById('headerEventName'),
+      headerEventSubtitle: document.getElementById('headerEventSubtitle'),
+      headerEventVenue: document.getElementById('headerEventVenue'),
+      headerEventDate: document.getElementById('headerEventDate'),
+      headerConnectionBadge: document.getElementById('headerConnectionBadge'),
+      headerConnectionText: document.getElementById('headerConnectionText'),
+      countdownBanner: document.getElementById('countdownBanner'),
+      countdownText: document.getElementById('countdownText'),
+
+      screenLoading: document.getElementById('screenLoading'),
+      screenOfflineError: document.getElementById('screenOfflineError'),
+      offlineErrorTitle: document.getElementById('offlineErrorTitle'),
+      offlineErrorMessage: document.getElementById('offlineErrorMessage'),
+      retryConnectBtn: document.getElementById('retryConnectBtn'),
+      screenPortalClosed: document.getElementById('screenPortalClosed'),
+      closedMessageText: document.getElementById('closedMessageText'),
+      screenForm: document.getElementById('screenForm'),
+      screenVerifiedPass: document.getElementById('screenVerifiedPass'),
+
+      gpsPanel: document.getElementById('gpsPanel'),
+      gpsStatusPill: document.getElementById('gpsStatusPill'),
+      verifyLocationBtn: document.getElementById('verifyLocationBtn'),
+      gpsMetricsGrid: document.getElementById('gpsMetricsGrid'),
+      gpsDistanceVal: document.getElementById('gpsDistanceVal'),
+      gpsAccuracyVal: document.getElementById('gpsAccuracyVal'),
+      gpsLatVal: document.getElementById('gpsLatVal'),
+      gpsLngVal: document.getElementById('gpsLngVal'),
+      gpsFeedbackText: document.getElementById('gpsFeedbackText'),
+      gpsHelpBox: document.getElementById('gpsHelpBox'),
+      gpsHelpTitle: document.getElementById('gpsHelpTitle'),
+      gpsHelpList: document.getElementById('gpsHelpList'),
+
+      attendanceForm: document.getElementById('attendanceForm'),
+      studentNameInput: document.getElementById('studentNameInput'),
+      classSelect: document.getElementById('classSelect'),
+      divisionSelect: document.getElementById('divisionSelect'),
+      rollNoInput: document.getElementById('rollNoInput'),
+      whatsappInput: document.getElementById('whatsappInput'),
+      eventPinInput: document.getElementById('eventPinInput'),
+      togglePinBtn: document.getElementById('togglePinBtn'),
+      studentNameError: document.getElementById('studentNameError'),
+      classError: document.getElementById('classError'),
+      divisionError: document.getElementById('divisionError'),
+      rollNoError: document.getElementById('rollNoError'),
+      whatsappError: document.getElementById('whatsappError'),
+      eventPinError: document.getElementById('eventPinError'),
+      formGlobalAlert: document.getElementById('formGlobalAlert'),
+      submitAttendanceBtn: document.getElementById('submitAttendanceBtn'),
+
+      passEventName: document.getElementById('passEventName'),
+      passEventDate: document.getElementById('passEventDate'),
+      passVenue: document.getElementById('passVenue'),
+      passStudentName: document.getElementById('passStudentName'),
+      passClass: document.getElementById('passClass'),
+      passDivision: document.getElementById('passDivision'),
+      passRollNo: document.getElementById('passRollNo'),
+      passTimestamp: document.getElementById('passTimestamp'),
+      passVerificationBadge: document.getElementById('passVerificationBadge'),
+      passVerificationDetail: document.getElementById('passVerificationDetail'),
+      passRecordId: document.getElementById('passRecordId'),
+      copyRecordIdBtn: document.getElementById('copyRecordIdBtn'),
+      printPassBtn: document.getElementById('printPassBtn'),
+      sharePassBtn: document.getElementById('sharePassBtn'),
+
+      formWhatsappLink: document.getElementById('formWhatsappLink'),
+      passWhatsappLink: document.getElementById('passWhatsappLink'),
+      toastContainer: document.getElementById('toastContainer')
+    };
+
+    /* ========================================================================
+       3. FIREBASE INITIALIZATION (EXACTLY ONCE)
+       ======================================================================== */
+    const fbApp = initializeApp(firebaseConfig);
+    const fbAuth = getAuth(fbApp);
+    const fbDb = getDatabase(fbApp);
+
+    /* ========================================================================
+       4. DEVICE LOCK (LocalStorage + IndexedDB)
+       ======================================================================== */
+    function getOrCreateDeviceId() {
+      const key = 'cf_portal_device_id_v2';
+      try {
+        let id = localStorage.getItem(key);
+        if (!id) {
+          id = typeof crypto.randomUUID === 'function'
+            ? `dev-${crypto.randomUUID()}`
+            : `dev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+          localStorage.setItem(key, id);
+        }
+        return id;
+      } catch (_) {
+        return `dev-ephemeral-${Date.now().toString(36)}`;
+      }
+    }
+
+    function openLockDb() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) return resolve(null);
         try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-          return { ok: true };
-        } catch (err) {
-          const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22);
-          return {
-            ok: false,
-            error: isQuota
-              ? 'Device browser storage is full. Clear old browser data and retry.'
-              : 'Unable to save attendance to localStorage.'
+          const req = indexedDB.open('cf_attendance_locks_db', 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('locks')) db.createObjectStore('locks', { keyPath: 'eventId' });
           };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+    }
+
+    async function readDeviceLock(eventId) {
+      try {
+        const raw = localStorage.getItem(`cf_lock_v2_${eventId}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.recordId) return parsed;
         }
-      }
-
-      function showToast(message, type = 'info') {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.setAttribute('role', 'status');
-
-        const span = document.createElement('span');
-        span.textContent = message;
-
-        const closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.className = 'toast-close';
-        closeBtn.setAttribute('aria-label', 'Close notification');
-        closeBtn.textContent = '×';
-        closeBtn.addEventListener('click', () => toast.remove());
-
-        toast.append(span, closeBtn);
-        dom.toastContainer.appendChild(toast);
-
-        window.setTimeout(() => {
-          if (toast.isConnected) toast.remove();
-        }, 4500);
-      }
-
-      function formatDisplayDate(isoDate) {
-        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '--';
-        const [y, m, d] = isoDate.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        if (Number.isNaN(dt.getTime())) return isoDate;
-        return dt.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-      }
-
-      function formatTimestamp(isoString) {
-        const dt = new Date(isoString);
-        if (Number.isNaN(dt.getTime())) return '--';
-        return dt.toLocaleString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true
-        });
-      }
-
-      /* ========================================================================
-         5. CONFIGURATION LOADING, NORMALIZATION & VALIDATION
-         ======================================================================== */
-      function decodeEventConfig(encoded) {
-        if (typeof encoded !== 'string' || !encoded.trim()) return null;
+      } catch (_) {}
+      const db = await openLockDb();
+      if (!db) return null;
+      return new Promise((resolve) => {
         try {
-          let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-          while (b64.length % 4 !== 0) b64 += '=';
-          const binary = atob(b64);
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i += 1) {
-            bytes[i] = binary.charCodeAt(i);
-          }
-          const json = new TextDecoder().decode(bytes);
-          return JSON.parse(json);
-        } catch (err) {
-          console.error('Base64URL decode failed:', err);
-          return null;
-        }
+          const tx = db.transaction('locks', 'readonly');
+          const req = tx.objectStore('locks').get(eventId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+    }
+
+    async function writeDeviceLock(eventId, record) {
+      const payload = { eventId, ...record };
+      try { localStorage.setItem(`cf_lock_v2_${eventId}`, JSON.stringify(payload)); } catch (_) {}
+      const db = await openLockDb();
+      if (!db) return;
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction('locks', 'readwrite');
+          tx.objectStore('locks').put(payload);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (_) { resolve(); }
+      });
+    }
+
+    /* ========================================================================
+       5. UTILITIES & NORMALIZATION
+       ======================================================================== */
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.setAttribute('role', 'status');
+      const span = document.createElement('span');
+      span.textContent = message;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-close';
+      btn.textContent = '×';
+      btn.addEventListener('click', () => toast.remove());
+      toast.append(span, btn);
+      dom.toastContainer.appendChild(toast);
+      setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4500);
+    }
+
+    async function computePinHash(eventId, pin) {
+      const bytes = new TextEncoder().encode(`${eventId}:${pin}`);
+      const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function normalizeRollKey(className, division, rollNo) {
+      const cls = String(className).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const div = String(division).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const roll = String(rollNo).trim().toUpperCase().replace(/^0+(?=\d)/, '');
+      return `${cls}_${div}_${roll}`;
+    }
+
+    function normalizePhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+      if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+      return digits;
+    }
+
+    function getAuthoritativeNowMs() { return Date.now() + state.serverTimeOffsetMs; }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '--';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-IN', {
+        timeZone: 'UTC', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+    }
+
+    function formatTimestampIST(ms) {
+      if (!Number.isFinite(ms)) return '--';
+      return new Date(ms).toLocaleString('en-IN', {
+        timeZone: APP_CONFIG.TIMEZONE,
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+    }
+
+    function formatDurationHMS(diffMs) {
+      if (diffMs <= 0) return '00:00:00';
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    function calculateHaversineDistance(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function showScreen(screenName) {
+      dom.screenLoading.hidden = screenName !== 'LOADING';
+      dom.screenOfflineError.hidden = screenName !== 'ERROR';
+      dom.screenPortalClosed.hidden = screenName !== 'CLOSED';
+      dom.screenForm.hidden = screenName !== 'FORM';
+      dom.screenVerifiedPass.hidden = screenName !== 'PASS';
+    }
+
+    /* ========================================================================
+       6. GPS VERIFICATION & PERMISSION RECOVERY
+       ======================================================================== */
+    function renderPermissionHelp(reason) {
+      dom.gpsHelpList.textContent = '';
+      let items = [];
+      if (reason === 'HTTPS') {
+        dom.gpsHelpTitle.textContent = 'HTTPS Required for Location';
+        items = ['Open this portal using the official https:// link provided by The Commerce Forum.'];
+      } else if (reason === 'DENIED') {
+        dom.gpsHelpTitle.textContent = 'How to Enable Location Permission';
+        items = [
+          'Android Chrome: Tap the lock/tune icon in the address bar → Permissions → Location → Allow, then reload.',
+          'iPhone Safari: Open iOS Settings → Privacy & Security → Location Services → Safari Websites → While Using App.',
+          'Ensure your phone’s main Location / GPS toggle is turned ON.'
+        ];
+      } else if (reason === 'LOW_ACCURACY') {
+        dom.gpsHelpTitle.textContent = 'Improve GPS Signal Accuracy';
+        items = [
+          'Move closer to a window in Room No. 34 for 5–10 seconds.',
+          'Turn Wi-Fi ON (even without connecting) to improve indoor GPS accuracy.',
+          'Tap "Allow & Verify My Location" again.'
+        ];
+      } else {
+        dom.gpsHelpTitle.textContent = 'Location Signal Unavailable or Timed Out';
+        items = [
+          'Check that device Location Services / GPS is turned ON.',
+          'Move near a window and tap "Allow & Verify My Location" again.'
+        ];
       }
-
-      function normalizeGpsLock(value) {
-        if (typeof value === 'boolean') return value;
-        if (typeof value === 'string') {
-          const v = value.trim().toLowerCase();
-          if (v === 'true' || v === 'enabled' || v === '1') return true;
-          if (v === 'false' || v === 'disabled' || v === '0') return false;
-        }
-        return null;
+      for (const txt of items) {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        dom.gpsHelpList.appendChild(li);
       }
+      dom.gpsHelpBox.hidden = false;
+    }
 
-      function normalizeEventConfig(raw) {
-        if (!raw || typeof raw !== 'object') return null;
-        const normalizedGpsLock = normalizeGpsLock(raw.gpsLock);
-        return {
-          eventId: typeof raw.eventId === 'string' ? raw.eventId.trim() : '',
-          name: typeof raw.name === 'string' ? raw.name.trim() : '',
-          date: typeof raw.date === 'string' ? raw.date.trim() : '',
-          pin: raw.pin !== undefined && raw.pin !== null ? String(raw.pin).trim() : '',
-          status: typeof raw.status === 'string' ? raw.status.trim().toUpperCase() : '',
-          lat: raw.lat !== null && raw.lat !== undefined && raw.lat !== '' ? Number(raw.lat) : null,
-          lng: raw.lng !== null && raw.lng !== undefined && raw.lng !== '' ? Number(raw.lng) : null,
-          radius: Number(raw.radius),
-          gpsLock: normalizedGpsLock
-        };
-      }
+    function updateGpsUI() {
+      const cfg = state.settings;
+      if (!cfg) return;
 
-      function validateEventConfig(cfg) {
-        if (!cfg || typeof cfg !== 'object') return false;
-        if (!cfg.eventId || !cfg.name) return false;
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(cfg.date)) return false;
-        const [y, m, d] = cfg.date.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return false;
-        if (!/^\d{4}$/.test(cfg.pin)) return false;
-        if (cfg.status !== 'OPEN' && cfg.status !== 'CLOSED') return false;
-        if (!Number.isFinite(cfg.radius) || cfg.radius <= 0) return false;
-        if (typeof cfg.gpsLock !== 'boolean') return false;
-
-        if (cfg.gpsLock === true) {
-          if (
-            cfg.lat === null || cfg.lng === null ||
-            !Number.isFinite(cfg.lat) || !Number.isFinite(cfg.lng) ||
-            cfg.lat < -90 || cfg.lat > 90 ||
-            cfg.lng < -180 || cfg.lng > 180
-          ) {
-            return false;
-          }
-        }
-        return true;
-      }
-
-      function loadEventConfiguration() {
-        const params = new URLSearchParams(window.location.search);
-        const encodedParam = params.get('eventConfig');
-        const hasIndividualParams = ['eventId', 'name', 'date', 'pin', 'status'].some((k) => params.has(k));
-
-        // Priority 1: URL Configuration
-        if (encodedParam !== null) {
-          const decoded = decodeEventConfig(encodedParam);
-          const normalized = normalizeEventConfig(decoded);
-          if (!validateEventConfig(normalized)) {
-            return { ok: false, reason: 'CONFIGURATION_ERROR' };
-          }
-          if (hasIndividualParams) {
-            const indId = params.get('eventId');
-            if (indId && indId.trim() !== normalized.eventId) {
-              return { ok: false, reason: 'CONFIGURATION_ERROR' };
-            }
-          }
-          return { ok: true, config: normalized };
-        }
-
-        if (hasIndividualParams) {
-          const rawInd = {
-            eventId: params.get('eventId'),
-            name: params.get('name'),
-            date: params.get('date'),
-            pin: params.get('pin'),
-            status: params.get('status'),
-            lat: params.get('lat'),
-            lng: params.get('lng'),
-            radius: params.get('radius') || '100',
-            gpsLock: params.has('gpsLock') ? params.get('gpsLock') : 'true'
-          };
-          const normalized = normalizeEventConfig(rawInd);
-          if (!validateEventConfig(normalized)) {
-            return { ok: false, reason: 'CONFIGURATION_ERROR' };
-          }
-          return { ok: true, config: normalized };
-        }
-
-        // Priority 2: Shared LocalStorage Fallback
-        const primaryStored = safeReadStorage(STORAGE_KEYS.ACTIVE_EVENT, null);
-        const legacyStored = primaryStored === null ? safeReadStorage(STORAGE_KEYS.LEGACY_EVENT, null) : null;
-        const candidate = primaryStored !== null ? primaryStored : legacyStored;
-
-        if (candidate === null) {
-          return { ok: false, reason: 'EVENT_NOT_AVAILABLE' };
-        }
-
-        const normalized = normalizeEventConfig(candidate);
-        if (!validateEventConfig(normalized)) {
-          return { ok: false, reason: 'CONFIGURATION_ERROR' };
-        }
-
-        return { ok: true, config: normalized };
-      }
-
-      /* ========================================================================
-         6. STATE MACHINE & UI RENDERING
-         ======================================================================== */
-      function renderApplicationState(nextState) {
-        state.appState = nextState;
-
-        dom.screenInitializing.hidden = nextState !== STATES.INITIALIZING;
-        dom.screenConfigError.hidden =
-          nextState !== STATES.CONFIGURATION_ERROR && nextState !== STATES.EVENT_NOT_AVAILABLE;
-        dom.screenPortalClosed.hidden = nextState !== STATES.PORTAL_CLOSED;
-
-        const isFormVisible = [
-          STATES.GPS_CHECKING,
-          STATES.GPS_VERIFIED,
-          STATES.GPS_REJECTED,
-          STATES.FORM_READY,
-          STATES.SUBMITTING,
-          STATES.SUBMISSION_ERROR
-        ].includes(nextState);
-        dom.screenForm.hidden = !isFormVisible;
-
-        const isPassVisible =
-          nextState === STATES.ATTENDANCE_VERIFIED || nextState === STATES.DEVICE_ALREADY_SUBMITTED;
-        dom.screenVerifiedPass.hidden = !isPassVisible;
-
-        if (nextState === STATES.EVENT_NOT_AVAILABLE) {
-          dom.configErrorTitle.textContent = 'Event Configuration Unavailable';
-          dom.configErrorMessage.textContent =
-            'No active event was found. Please scan the latest official event QR code or reopen the link shared by your organizer.';
-        } else if (nextState === STATES.CONFIGURATION_ERROR) {
-          dom.configErrorTitle.textContent = 'Invalid Event Configuration';
-          dom.configErrorMessage.textContent =
-            'The event link appears corrupted or incomplete. Please reopen the latest event QR code or link.';
-        }
-
-        updateHeaderBar();
-        updatePreSubmissionSummary();
+      if (cfg.gpsLock === false) {
+        dom.gpsPanel.className = 'gps-panel disabled';
+        dom.gpsStatusPill.className = 'gps-pill disabled';
+        dom.gpsStatusPill.textContent = 'GPS LOCK BYPASSED (TEST MODE)';
+        dom.verifyLocationBtn.hidden = true;
+        dom.gpsMetricsGrid.hidden = true;
+        dom.gpsHelpBox.hidden = true;
+        dom.gpsFeedbackText.className = 'gps-feedback';
+        dom.gpsFeedbackText.textContent = 'Venue GPS check is disabled by the organizer for this session.';
         updateSubmitButtonState();
+        return;
       }
 
-      function updateHeaderBar() {
-        const cfg = state.eventConfig;
-        if (!cfg) {
-          dom.headerEventBar.hidden = true;
-          return;
-        }
-        dom.headerEventBar.hidden = false;
-        dom.headerEventName.textContent = cfg.name;
-        dom.headerEventDate.textContent = formatDisplayDate(cfg.date);
+      dom.verifyLocationBtn.hidden = false;
+      const g = state.gps;
+      dom.gpsStatusPill.textContent = g.status;
+      dom.gpsHelpBox.hidden = true;
 
-        if (cfg.status === 'OPEN') {
-          dom.headerPortalBadge.className = 'header-badge live';
-          dom.headerPortalBadgeText.textContent = 'LIVE — ACCEPTING ATTENDANCE';
-        } else {
-          dom.headerPortalBadge.className = 'header-badge closed';
-          dom.headerPortalBadgeText.textContent = 'CLOSED';
-        }
-      }
-
-      /* ========================================================================
-         7. LAYER 2: DEVICE LOCK & ATTENDANCE RECORDS
-         ======================================================================== */
-      function loadAttendanceRecords() {
-        const canonical = safeReadStorage(STORAGE_KEYS.DEMO_RECORDS, null);
-        if (Array.isArray(canonical)) return canonical;
-        const legacy = safeReadStorage(STORAGE_KEYS.LEGACY_RECORDS, []);
-        return Array.isArray(legacy) ? legacy : [];
-      }
-
-      function checkDeviceLock(eventId) {
-        const locks = safeReadStorage(STORAGE_KEYS.DEVICE_LOCKS, {});
-        if (!locks || typeof locks !== 'object') return null;
-        const entry = locks[eventId];
-        if (!entry || entry.locked !== true || !entry.recordId) return null;
-        return entry;
-      }
-
-      function saveDeviceLock(eventId, record) {
-        const locks = safeReadStorage(STORAGE_KEYS.DEVICE_LOCKS, {});
-        const safeLocks = locks && typeof locks === 'object' ? { ...locks } : {};
-        safeLocks[eventId] = {
-          recordId: record.recordId,
-          rollNo: record.rollNo,
-          studentName: record.studentName,
-          submittedAt: record.timestamp,
-          locked: true
-        };
-        return safeWriteStorage(STORAGE_KEYS.DEVICE_LOCKS, safeLocks);
-      }
-
-      /* ========================================================================
-         8. LAYER 3: GPS GEOFENCING
-         ======================================================================== */
-      function calculateHaversineDistance(lat1, lng1, lat2, lng2) {
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const R = 6371000;
-        const dLat = toRad(lat2 - lat1);
-        const dLng = toRad(lng2 - lng1);
-        const a =
-          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-      }
-
-      function updateGpsPanelUI() {
-        const cfg = state.eventConfig;
-        if (!cfg) return;
-
-        if (cfg.gpsLock === false) {
-          dom.gpsPanel.className = 'gps-panel disabled';
-          dom.gpsStatusPill.className = 'gps-pill disabled';
-          dom.gpsStatusPill.textContent = 'TEST MODE: VENUE GPS CHECK BYPASSED';
-          dom.retryGpsBtn.hidden = true;
-          dom.gpsMetricsGrid.hidden = true;
-          dom.gpsFeedbackText.className = 'gps-feedback';
-          dom.gpsFeedbackText.textContent = 'Location verification is disabled by the organizer for this session.';
-          return;
-        }
-
-        dom.retryGpsBtn.hidden = false;
-        const g = state.gps;
-
-        if (g.status === 'CHECKING') {
-          dom.gpsPanel.className = 'gps-panel';
-          dom.gpsStatusPill.className = 'gps-pill';
-          dom.gpsStatusPill.textContent = 'CHECKING VENUE GPS...';
-          dom.gpsMetricsGrid.hidden = true;
-          dom.gpsFeedbackText.className = 'gps-feedback';
-          dom.gpsFeedbackText.textContent = 'Verifying your college hall location...';
-          return;
-        }
-
-        if (g.status === 'VERIFIED') {
-          dom.gpsPanel.className = 'gps-panel verified';
-          dom.gpsStatusPill.className = 'gps-pill verified';
-          dom.gpsStatusPill.textContent = `INSIDE VENUE (${g.distance}m AWAY) — VERIFIED`;
-          dom.gpsMetricsGrid.hidden = false;
-          dom.gpsDistanceVal.textContent = `${g.distance} m (max ${cfg.radius} m)`;
-          dom.gpsAccuracyVal.textContent = `±${Math.round(g.accuracy)} m`;
-          dom.gpsLatVal.textContent = g.lat.toFixed(6);
-          dom.gpsLngVal.textContent = g.lng.toFixed(6);
-          dom.gpsFeedbackText.className = 'gps-feedback';
-          dom.gpsFeedbackText.textContent = 'Location verified inside Siddharth College hall geofence.';
-          return;
-        }
-
-        if (g.status === 'REJECTED') {
-          dom.gpsPanel.className = 'gps-panel rejected';
-          dom.gpsStatusPill.className = 'gps-pill rejected';
-          dom.gpsStatusPill.textContent = `OUTSIDE VENUE (${g.distance}m AWAY) — BLOCKED`;
-          dom.gpsMetricsGrid.hidden = false;
-          dom.gpsDistanceVal.textContent = `${g.distance} m (limit ${cfg.radius} m)`;
-          dom.gpsAccuracyVal.textContent = `±${Math.round(g.accuracy)} m`;
-          dom.gpsLatVal.textContent = g.lat.toFixed(6);
-          dom.gpsLngVal.textContent = g.lng.toFixed(6);
-          dom.gpsFeedbackText.className = 'gps-feedback error';
-          dom.gpsFeedbackText.textContent =
-            g.errorMessage || 'You appear to be outside the permitted attendance area.';
-          return;
-        }
-
+      if (g.status === GPS_STATES.IDLE) {
+        dom.gpsPanel.className = 'gps-panel';
+        dom.gpsStatusPill.className = 'gps-pill';
+        dom.gpsMetricsGrid.hidden = true;
+        dom.gpsFeedbackText.className = 'gps-feedback';
+        dom.gpsFeedbackText.textContent = 'Tap "Allow & Verify My Location" to confirm you are inside the venue geofence.';
+      } else if (g.status === GPS_STATES.DETECTING) {
+        dom.gpsPanel.className = 'gps-panel';
+        dom.gpsStatusPill.className = 'gps-pill';
+        dom.gpsMetricsGrid.hidden = true;
+        dom.gpsFeedbackText.className = 'gps-feedback';
+        dom.gpsFeedbackText.textContent = 'Detecting high-accuracy GPS coordinates (up to 15s)...';
+      } else if (g.status === GPS_STATES.VERIFIED) {
+        dom.gpsPanel.className = 'gps-panel verified';
+        dom.gpsStatusPill.className = 'gps-pill verified';
+        dom.gpsMetricsGrid.hidden = false;
+        dom.gpsFeedbackText.className = 'gps-feedback';
+        dom.gpsFeedbackText.textContent = `Verified inside ${cfg.radius} m venue geofence.`;
+      } else {
         dom.gpsPanel.className = 'gps-panel rejected';
         dom.gpsStatusPill.className = 'gps-pill rejected';
-        dom.gpsStatusPill.textContent = 'GPS LOCATION UNAVAILABLE';
         dom.gpsMetricsGrid.hidden = g.lat === null;
-        if (g.lat !== null) {
-          dom.gpsDistanceVal.textContent = g.distance !== null ? `${g.distance} m` : '--';
-          dom.gpsAccuracyVal.textContent = g.accuracy !== null ? `±${Math.round(g.accuracy)} m` : '--';
-          dom.gpsLatVal.textContent = g.lat.toFixed(6);
-          dom.gpsLngVal.textContent = g.lng.toFixed(6);
-        }
         dom.gpsFeedbackText.className = 'gps-feedback error';
-        dom.gpsFeedbackText.textContent = g.errorMessage || 'Location permission is required for this event.';
+        if (g.status === GPS_STATES.OUTSIDE) {
+          dom.gpsFeedbackText.textContent = `You are ${g.distance} m from the venue (maximum allowed: ${cfg.radius} m).`;
+        } else if (g.status === GPS_STATES.LOW_ACCURACY) {
+          dom.gpsFeedbackText.textContent = `GPS accuracy is ±${Math.round(g.accuracy)} m (threshold: ±${cfg.gpsAccuracyThreshold || 150} m).`;
+          renderPermissionHelp('LOW_ACCURACY');
+        } else if (g.status === GPS_STATES.DENIED) {
+          dom.gpsFeedbackText.textContent = 'Browser location permission was denied.';
+          renderPermissionHelp('DENIED');
+        } else {
+          dom.gpsFeedbackText.textContent = 'Unable to determine your GPS location.';
+          renderPermissionHelp(!window.isSecureContext && location.hostname !== 'localhost' ? 'HTTPS' : 'UNAVAILABLE');
+        }
       }
 
-      function validateGPSLocation() {
-        const cfg = state.eventConfig;
-        if (!cfg) return;
+      if (g.lat !== null) {
+        dom.gpsLatVal.textContent = g.lat.toFixed(6);
+        dom.gpsLngVal.textContent = g.lng.toFixed(6);
+        dom.gpsAccuracyVal.textContent = g.accuracy !== null ? `±${Math.round(g.accuracy)} m` : '--';
+        dom.gpsDistanceVal.textContent = g.distance !== null ? `${g.distance} m (max ${cfg.radius} m)` : '--';
+      }
+      updateSubmitButtonState();
+    }
 
-        if (cfg.gpsLock === false) {
-          state.gps = {
-            status: 'DISABLED',
-            lat: null,
-            lng: null,
-            accuracy: null,
-            distance: null,
-            errorMessage: ''
-          };
-          updateGpsPanelUI();
-          renderApplicationState(STATES.FORM_READY);
-          return;
+    function requestFreshLocation() {
+      return new Promise((resolve) => {
+        const cfg = state.settings;
+        if (!cfg || cfg.gpsLock === false) { resolve({ ok: true, bypassed: true }); return; }
+        if (!window.isSecureContext && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+          state.gps.status = GPS_STATES.UNAVAILABLE; updateGpsUI(); renderPermissionHelp('HTTPS'); resolve({ ok: false }); return;
         }
-
-        if (!window.isSecureContext && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-          state.gps = {
-            status: 'ERROR',
-            lat: null,
-            lng: null,
-            accuracy: null,
-            distance: null,
-            errorMessage: 'GPS requires HTTPS or localhost.'
-          };
-          updateGpsPanelUI();
-          renderApplicationState(STATES.GPS_REJECTED);
-          return;
-        }
-
         if (!('geolocation' in navigator)) {
-          state.gps = {
-            status: 'ERROR',
-            lat: null,
-            lng: null,
-            accuracy: null,
-            distance: null,
-            errorMessage: 'Geolocation is not supported by this browser.'
-          };
-          updateGpsPanelUI();
-          renderApplicationState(STATES.GPS_REJECTED);
-          return;
+          state.gps.status = GPS_STATES.UNAVAILABLE; updateGpsUI(); resolve({ ok: false }); return;
         }
 
-        state.gps.status = 'CHECKING';
-        updateGpsPanelUI();
-        renderApplicationState(STATES.GPS_CHECKING);
+        state.gps.status = GPS_STATES.DETECTING;
+        dom.verifyLocationBtn.disabled = true;
+        updateGpsUI();
 
         navigator.geolocation.getCurrentPosition(
           (pos) => {
+            dom.verifyLocationBtn.disabled = false;
             const lat = Number(pos.coords.latitude.toFixed(6));
             const lng = Number(pos.coords.longitude.toFixed(6));
             const accuracy = pos.coords.accuracy;
-            const distance = calculateHaversineDistance(lat, lng, cfg.lat, cfg.lng);
+            const threshold = Number(cfg.gpsAccuracyThreshold) || 150;
+            const hasVenueCoords = Number.isFinite(Number(cfg.lat)) && Number.isFinite(Number(cfg.lng));
+            const distance = hasVenueCoords ? calculateHaversineDistance(lat, lng, Number(cfg.lat), Number(cfg.lng)) : null;
 
-            if (!Number.isFinite(accuracy) || accuracy > MAX_ACCEPTABLE_GPS_ACCURACY_METERS) {
-              state.gps = {
-                status: 'ERROR',
-                lat,
-                lng,
-                accuracy,
-                distance,
-                errorMessage: `GPS signal accuracy (±${Math.round(accuracy)}m) is too low. Move near a window and tap Recheck GPS.`
-              };
-              updateGpsPanelUI();
-              renderApplicationState(STATES.GPS_REJECTED);
-              return;
-            }
+            state.gps.lat = lat; state.gps.lng = lng; state.gps.accuracy = accuracy;
+            state.gps.distance = distance; state.gps.capturedAtMs = Date.now();
 
-            if (distance <= cfg.radius) {
-              state.gps = { status: 'VERIFIED', lat, lng, accuracy, distance, errorMessage: '' };
-              updateGpsPanelUI();
-              renderApplicationState(STATES.FORM_READY);
-            } else {
-              state.gps = {
-                status: 'REJECTED',
-                lat,
-                lng,
-                accuracy,
-                distance,
-                errorMessage: `You appear to be outside the permitted attendance area (${distance}m away, limit ${cfg.radius}m).`
-              };
-              updateGpsPanelUI();
-              renderApplicationState(STATES.GPS_REJECTED);
+            if (!Number.isFinite(accuracy) || accuracy > threshold) {
+              state.gps.status = GPS_STATES.LOW_ACCURACY; updateGpsUI(); resolve({ ok: false }); return;
             }
+            if (!hasVenueCoords || distance > Number(cfg.radius || 100)) {
+              state.gps.status = GPS_STATES.OUTSIDE; updateGpsUI(); resolve({ ok: false }); return;
+            }
+            state.gps.status = GPS_STATES.VERIFIED; updateGpsUI(); resolve({ ok: true });
           },
           (err) => {
-            let msg = 'Unable to retrieve your location.';
-            if (err.code === err.PERMISSION_DENIED) {
-              msg = 'Location permission is required for this event. Allow location access and tap Recheck GPS.';
-            } else if (err.code === err.POSITION_UNAVAILABLE) {
-              msg = 'Location signal unavailable. Enable device GPS and tap Recheck GPS.';
-            } else if (err.code === err.TIMEOUT) {
-              msg = 'Location request timed out. Tap Recheck GPS to try again.';
-            }
-            state.gps = { status: 'ERROR', lat: null, lng: null, accuracy: null, distance: null, errorMessage: msg };
-            updateGpsPanelUI();
-            renderApplicationState(STATES.GPS_REJECTED);
+            dom.verifyLocationBtn.disabled = false;
+            state.gps.status = err.code === err.PERMISSION_DENIED ? GPS_STATES.DENIED : GPS_STATES.UNAVAILABLE;
+            updateGpsUI(); resolve({ ok: false });
           },
           { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
         );
-      }
+      });
+    }
 
-      /* ========================================================================
-         9. FORM VALIDATION, DUPLICATE CHECK & SUBMISSION
-         ======================================================================== */
-      function getNormalizedFormValues() {
-        return {
-          studentName: dom.studentNameInput.value.trim(),
-          className: dom.classSelect.value.trim(),
-          division: dom.divisionSelect.value.trim(),
-          rollNo: dom.rollNoInput.value.trim(),
-          whatsapp: dom.whatsappInput.value.trim(),
-          pin: dom.eventPinInput.value.trim()
-        };
-      }
+    /* ========================================================================
+       7. VALIDATION & ATOMIC FIREBASE SUBMISSION
+       ======================================================================== */
+    function validateForm(showErrors) {
+      const name = dom.studentNameInput.value.trim();
+      const cls = dom.classSelect.value.trim();
+      const div = dom.divisionSelect.value.trim();
+      const roll = dom.rollNoInput.value.trim().toUpperCase();
+      const wa = normalizePhone(dom.whatsappInput.value);
+      const pin = dom.eventPinInput.value.trim();
 
-      function validateStudentForm(showErrors = true) {
-        const vals = getNormalizedFormValues();
-        const errors = {};
+      const errs = {};
+      if (name.length < 2) errs.studentName = 'Enter your full name as per College ID Card.';
+      if (!['FY B.Com.', 'SY B.Com.', 'TY B.Com.'].includes(cls)) errs.className = 'Select your class.';
+      if (!['Div A', 'Div B', 'Div C', 'Div D'].includes(div)) errs.division = 'Select your division.';
+      if (!/^[A-Z0-9]{1,12}$/.test(roll)) errs.rollNo = 'Enter a valid roll number.';
+      if (!/^\d{10}$/.test(wa)) errs.whatsapp = 'Enter a valid 10-digit WhatsApp number.';
+      if (!/^\d{4}$/.test(pin)) errs.pin = 'Enter the 4-digit Stage PIN.';
 
-        if (!vals.studentName) {
-          errors.studentName = 'Enter your full name as per your College ID Card.';
-        } else if (vals.studentName.length < 2) {
-          errors.studentName = 'Name must be at least 2 characters.';
-        }
-
-        if (!['FY B.Com.', 'SY B.Com.', 'TY B.Com.'].includes(vals.className)) {
-          errors.className = 'Select your class.';
-        }
-
-        if (!['Div A', 'Div B', 'Div C', 'Div D'].includes(vals.division)) {
-          errors.division = 'Select your division.';
-        }
-
-        if (!/^\d{1,12}$/.test(vals.rollNo)) {
-          errors.rollNo = 'Enter a valid numeric roll number.';
-        }
-
-        if (!/^\d{10}$/.test(vals.whatsapp)) {
-          errors.whatsapp = 'Enter a valid 10-digit WhatsApp number.';
-        }
-
-        if (!/^\d{4}$/.test(vals.pin)) {
-          errors.pin = 'Enter the 4-digit live event PIN.';
-        }
-
-        if (showErrors) {
-          const map = [
-            [dom.studentNameInput, dom.studentNameError, errors.studentName],
-            [dom.classSelect, dom.classError, errors.className],
-            [dom.divisionSelect, dom.divisionError, errors.division],
-            [dom.rollNoInput, dom.rollNoError, errors.rollNo],
-            [dom.whatsappInput, dom.whatsappError, errors.whatsapp],
-            [dom.eventPinInput, dom.eventPinError, errors.pin]
-          ];
-          for (const [inputEl, errEl, msg] of map) {
-            errEl.textContent = msg || '';
-            inputEl.classList.toggle('invalid', Boolean(msg));
-          }
-        }
-
-        return { valid: Object.keys(errors).length === 0, errors, values: vals };
-      }
-
-      function checkDuplicateRoll(eventId, className, division, rollNo) {
-        const records = loadAttendanceRecords();
-        const normRoll = rollNo.trim();
-        const normClass = className.trim().toLowerCase();
-        const normDiv = division.trim().toLowerCase();
-
-        return records.some((rec) => {
-          if (!rec || rec.eventId !== eventId) return false;
-          const rClass = String(rec.className || '').trim().toLowerCase();
-          const rDiv = String(rec.division || '').trim().toLowerCase();
-          const rRoll = String(rec.rollNo || '').trim();
-          const classMatch = rClass === normClass || normClass.startsWith(rClass);
-          const divMatch = rDiv === normDiv || normDiv.endsWith(rDiv);
-          return classMatch && divMatch && rRoll === normRoll;
-        });
-      }
-
-      function updatePreSubmissionSummary() {
-        const cfg = state.eventConfig;
-        if (!cfg) return;
-        dom.summaryEventName.textContent = cfg.name;
-        dom.summaryEventDate.textContent = formatDisplayDate(cfg.date);
-        const cls = dom.classSelect.value;
-        const div = dom.divisionSelect.value;
-        dom.summaryClass.textContent = cls ? `${cls}${div ? ` • ${div}` : ''}` : 'Not selected';
-
-        if (cfg.gpsLock === false) {
-          dom.summaryGpsStatus.textContent = 'Bypassed (Test Mode)';
-        } else if (state.gps.status === 'VERIFIED') {
-          dom.summaryGpsStatus.textContent = `Verified (${state.gps.distance}m away)`;
-        } else if (state.gps.status === 'CHECKING') {
-          dom.summaryGpsStatus.textContent = 'Checking GPS...';
-        } else {
-          dom.summaryGpsStatus.textContent = 'Not Verified';
-        }
-
-        const lock = checkDeviceLock(cfg.eventId);
-        dom.summaryDeviceLock.textContent = lock ? 'Locked (Already submitted)' : 'Eligible';
-      }
-
-      function updateSubmitButtonState() {
-        const cfg = state.eventConfig;
-        if (!cfg || cfg.status !== 'OPEN' || state.isSubmitting) {
-          dom.submitAttendanceBtn.disabled = true;
-          return;
-        }
-        const gpsEligible = cfg.gpsLock === false || state.gps.status === 'VERIFIED';
-        const formCheck = validateStudentForm(false);
-        const lock = checkDeviceLock(cfg.eventId);
-        dom.submitAttendanceBtn.disabled = !(gpsEligible && formCheck.valid && !lock);
-      }
-
-      function generateRecordId() {
-        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-          return `rec-${window.crypto.randomUUID().slice(0, 12)}`;
-        }
-        return `rec-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-      }
-
-      function notifyAdminDashboard(record) {
-        if (state.broadcastChannel) {
-          try {
-            state.broadcastChannel.postMessage({ type: 'ATTENDANCE_RECORDED', record });
-          } catch (err) {
-            console.warn('BroadcastChannel post failed:', err);
-          }
+      if (showErrors) {
+        for (const [inp, errEl, msg] of [
+          [dom.studentNameInput, dom.studentNameError, errs.studentName],
+          [dom.classSelect, dom.classError, errs.className],
+          [dom.divisionSelect, dom.divisionError, errs.division],
+          [dom.rollNoInput, dom.rollNoError, errs.rollNo],
+          [dom.whatsappInput, dom.whatsappError, errs.whatsapp],
+          [dom.eventPinInput, dom.eventPinError, errs.pin]
+        ]) {
+          errEl.textContent = msg || '';
+          inp.classList.toggle('invalid', Boolean(msg));
         }
       }
+      return { valid: Object.keys(errs).length === 0, values: { name, cls, div, roll, wa, pin } };
+    }
 
-      function handleAttendanceSubmit(event) {
-        event.preventDefault();
-        dom.formGlobalAlert.hidden = true;
+    function isPortalEffectivelyOpen() {
+      return state.portal.status === 'OPEN' && getAuthoritativeNowMs() <= Number(state.countdown.endTimeMs || 0);
+    }
 
-        if (state.isSubmitting) return;
-        const cfg = state.eventConfig;
-
-        if (!cfg || cfg.status !== 'OPEN') {
-          renderApplicationState(STATES.PORTAL_CLOSED);
-          return;
-        }
-
-        const formCheck = validateStudentForm(true);
-        if (!formCheck.valid) {
-          const firstInvalid = dom.attendanceForm.querySelector('.invalid');
-          if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          updateSubmitButtonState();
-          return;
-        }
-
-        const vals = formCheck.values;
-
-        // Layer 2: Recheck device lock
-        const existingLock = checkDeviceLock(cfg.eventId);
-        if (existingLock) {
-          showToast('Attendance has already been submitted from this phone.', 'warning');
-          loadExistingPassOrLockNotice(existingLock);
-          return;
-        }
-
-        // Layer 3: Recheck GPS
-        if (cfg.gpsLock === true && state.gps.status !== 'VERIFIED') {
-          dom.formGlobalAlert.textContent = 'GPS location verification is required before submitting.';
-          dom.formGlobalAlert.hidden = false;
-          updateSubmitButtonState();
-          return;
-        }
-
-        // Layer 4: Validate PIN
-        if (vals.pin !== cfg.pin) {
-          dom.eventPinError.textContent = 'Incorrect Event PIN. Please check with the organizer.';
-          dom.eventPinInput.classList.add('invalid');
-          dom.eventPinInput.focus();
-          showToast('Incorrect Event PIN. Please check with the organizer.', 'error');
-          return;
-        }
-
-        // Layer 4: Duplicate Roll Validation
-        if (checkDuplicateRoll(cfg.eventId, vals.className, vals.division, vals.rollNo)) {
-          dom.formGlobalAlert.textContent = 'Attendance for this Roll Number has already been recorded for this event.';
-          dom.formGlobalAlert.hidden = false;
-          showToast('Attendance for this Roll Number has already been recorded.', 'error');
-          return;
-        }
-
-        state.isSubmitting = true;
+    function updateSubmitButtonState() {
+      const cfg = state.settings;
+      if (!cfg || !state.isConnected || state.isSubmitting) {
         dom.submitAttendanceBtn.disabled = true;
-        dom.submitAttendanceBtn.textContent = 'RECORDING ATTENDANCE...';
+        return;
+      }
+      const gpsOk = cfg.gpsLock === false || state.gps.status === GPS_STATES.VERIFIED;
+      const formOk = validateForm(false).valid;
+      dom.submitAttendanceBtn.disabled = !(isPortalEffectivelyOpen() && gpsOk && formOk);
+    }
 
-        const isGpsVerified = cfg.gpsLock === true && state.gps.status === 'VERIFIED';
+    async function handleSubmit(e) {
+      e.preventDefault();
+      dom.formGlobalAlert.hidden = true;
+      if (state.isSubmitting) return;
+
+      const check = validateForm(true);
+      if (!check.valid) return;
+
+      if (!isPortalEffectivelyOpen()) { renderClosedScreen(); return; }
+      if (!state.isConnected) {
+        dom.formGlobalAlert.textContent = 'You are offline. Reconnect to submit attendance.';
+        dom.formGlobalAlert.hidden = false;
+        return;
+      }
+
+      const cfg = state.settings;
+      state.isSubmitting = true;
+      dom.submitAttendanceBtn.disabled = true;
+      dom.submitAttendanceBtn.textContent = 'VERIFYING & SAVING...';
+
+      if (cfg.gpsLock !== false) {
+        const isStale = (Date.now() - state.gps.capturedAtMs) > APP_CONFIG.GPS_FRESHNESS_MS;
+        if (state.gps.status !== GPS_STATES.VERIFIED || isStale) {
+          const fresh = await requestFreshLocation();
+          if (!fresh.ok) {
+            state.isSubmitting = false;
+            dom.submitAttendanceBtn.textContent = 'CONFIRM & SUBMIT ATTENDANCE';
+            dom.formGlobalAlert.textContent = 'Fresh GPS verification failed. Please verify your location and try again.';
+            dom.formGlobalAlert.hidden = false;
+            updateSubmitButtonState();
+            return;
+          }
+        }
+      }
+
+      const v = check.values;
+      let rollIdxRef = null;
+      let phoneIdxRef = null;
+      let rollReserved = false;
+      let phoneReserved = false;
+
+      try {
+        const pinHash = await computePinHash(state.eventId, v.pin);
+        if (state.pinVerifier && pinHash !== state.pinVerifier) {
+          dom.eventPinError.textContent = 'Incorrect Stage PIN. Please check the active PIN displayed on stage.';
+          dom.eventPinInput.classList.add('invalid');
+          throw new Error('Incorrect Stage PIN.');
+        }
+
+        const recordId = `CF-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+        const rollKey = normalizeRollKey(v.cls, v.div, v.roll);
+        rollIdxRef = ref(fbDb, `attendance/${state.eventId}/rollIndex/${rollKey}`);
+        phoneIdxRef = ref(fbDb, `attendance/${state.eventId}/phoneIndex/${v.wa}`);
+
+        // Atomic duplicate prevention via Firebase runTransaction()
+        const rollTx = await runTransaction(rollIdxRef, (curr) => {
+          if (curr !== null) return undefined;
+          return { uid: state.uid, recordId };
+        });
+        if (!rollTx.committed) {
+          throw new Error(`Attendance for ${v.cls} ${v.div} Roll No. ${v.roll} is already recorded.`);
+        }
+        rollReserved = true;
+
+        const phoneTx = await runTransaction(phoneIdxRef, (curr) => {
+          if (curr !== null) return undefined;
+          return { uid: state.uid, recordId };
+        });
+        if (!phoneTx.committed) {
+          throw new Error(`Attendance for WhatsApp number ${v.wa} is already recorded.`);
+        }
+        phoneReserved = true;
+
+        const isGpsVerified = cfg.gpsLock !== false;
         const record = {
-          recordId: generateRecordId(),
-          studentId: `${vals.className.replace(/\s+/g, '')}-${vals.division.replace(/\s+/g, '')}-${vals.rollNo}`,
-          rollNo: vals.rollNo,
-          studentName: vals.studentName,
-          className: vals.className,
-          division: vals.division,
-          timestamp: new Date().toISOString(),
-          gpsStatus: isGpsVerified ? 'GPS_VERIFIED' : 'GPS_DISABLED',
+          recordId,
+          eventId: state.eventId,
+          uid: state.uid,
+          studentName: v.name,
+          className: v.cls,
+          division: v.div,
+          rollNo: v.roll,
+          whatsapp: v.wa,
+          pinHash,
+          timestampMs: getAuthoritativeNowMs(),
+          serverCreatedAt: serverTimestamp(),
+          gpsStatus: isGpsVerified ? 'VERIFIED' : 'DISABLED',
+          gpsDistance: isGpsVerified ? state.gps.distance : null,
+          gpsAccuracy: isGpsVerified ? Math.round(state.gps.accuracy) : null,
           latitude: isGpsVerified ? state.gps.lat : null,
           longitude: isGpsVerified ? state.gps.lng : null,
-          gpsAccuracy: isGpsVerified ? Math.round(state.gps.accuracy) : null,
-          gpsDistance: isGpsVerified ? state.gps.distance : null,
-          eventId: cfg.eventId
+          deviceId: getOrCreateDeviceId()
         };
 
-        const existingRecords = loadAttendanceRecords();
-        const nextRecords = [record, ...existingRecords];
-        const saveRec = safeWriteStorage(STORAGE_KEYS.DEMO_RECORDS, nextRecords);
+        await set(ref(fbDb, `attendance/${state.eventId}/records/${recordId}`), record);
 
-        if (!saveRec.ok) {
-          state.isSubmitting = false;
-          dom.submitAttendanceBtn.textContent = 'CONFIRM & SUBMIT ATTENDANCE';
-          dom.formGlobalAlert.textContent = saveRec.error;
-          dom.formGlobalAlert.hidden = false;
-          updateSubmitButtonState();
-          showToast('Unable to save attendance. Please try again.', 'error');
-          return;
-        }
-
-        const saveLock = saveDeviceLock(cfg.eventId, record);
-        if (!saveLock.ok) {
-          // Rollback record write if lock fails
-          safeWriteStorage(STORAGE_KEYS.DEMO_RECORDS, existingRecords);
-          state.isSubmitting = false;
-          dom.submitAttendanceBtn.textContent = 'CONFIRM & SUBMIT ATTENDANCE';
-          dom.formGlobalAlert.textContent = saveLock.error;
-          dom.formGlobalAlert.hidden = false;
-          updateSubmitButtonState();
-          showToast('Unable to save attendance. Please try again.', 'error');
-          return;
-        }
-
+        await writeDeviceLock(state.eventId, record);
+        renderVerifiedPass(record);
+        showToast('Attendance verified and saved to Firebase!', 'success');
+      } catch (err) {
+        if (phoneReserved && phoneIdxRef) { try { await remove(phoneIdxRef); } catch (_) {} }
+        if (rollReserved && rollIdxRef) { try { await remove(rollIdxRef); } catch (_) {} }
+        const msg = err && err.message ? err.message : 'Submission failed. Please try again.';
+        dom.formGlobalAlert.textContent = msg;
+        dom.formGlobalAlert.hidden = false;
+        showToast(msg, 'error');
+      } finally {
         state.isSubmitting = false;
         dom.submitAttendanceBtn.textContent = 'CONFIRM & SUBMIT ATTENDANCE';
-        state.activePassRecord = record;
-        notifyAdminDashboard(record);
-        generateDigitalAttendancePass(record);
-        renderApplicationState(STATES.ATTENDANCE_VERIFIED);
-        showToast('Attendance Successfully Verified!', 'success');
+        updateSubmitButtonState();
       }
+    }
 
-      /* ========================================================================
-         10. VERIFIED DIGITAL ATTENDANCE PASS
-         ======================================================================== */
-      function generateDigitalAttendancePass(record) {
-        const cfg = state.eventConfig;
-        dom.passEventName.textContent = cfg ? cfg.name : 'Commerce Forum Event';
-        dom.passEventDate.textContent = cfg ? formatDisplayDate(cfg.date) : '--';
-        dom.passStudentName.textContent = record.studentName;
-        dom.passClass.textContent = record.className;
-        dom.passDivision.textContent = record.division;
-        dom.passRollNo.textContent = record.rollNo;
-        dom.passTimestamp.textContent = formatTimestamp(record.timestamp);
-        dom.passRecordId.textContent = record.recordId;
+    /* ========================================================================
+       8. PASS, CLOSURE & SYNCHRONIZED COUNTDOWN
+       ======================================================================== */
+    function renderVerifiedPass(record) {
+      const cfg = state.settings;
+      state.activePassRecord = record;
 
-        if (record.gpsStatus === 'GPS_VERIFIED') {
-          dom.passGpsBadge.className = 'pass-gps-badge verified';
-          dom.passGpsBadge.textContent = 'GPS VERIFIED';
-          dom.passGpsDistance.textContent =
-            record.gpsDistance !== null && record.gpsDistance !== undefined
-              ? `Verified ${record.gpsDistance} m from venue hall`
-              : 'Verified inside venue geofence';
-        } else {
-          dom.passGpsBadge.className = 'pass-gps-badge disabled';
-          dom.passGpsBadge.textContent = 'GPS DISABLED — TEST MODE';
-          dom.passGpsDistance.textContent = 'Location check bypassed by event organizer';
-        }
+      dom.passEventName.textContent = cfg ? cfg.name : 'The Commerce Forum Event';
+      dom.passEventDate.textContent = cfg ? `${formatDisplayDate(cfg.date)} • ${state.countdown.startTime || ''}` : '--';
+      dom.passVenue.textContent = cfg ? cfg.venue : '--';
 
-        dom.passLockNotice.textContent = 'Single-Device Lock Active: Attendance already recorded from this phone.';
-      }
+      dom.passStudentName.textContent = record.studentName;
+      dom.passClass.textContent = record.className;
+      dom.passDivision.textContent = record.division;
+      dom.passRollNo.textContent = record.rollNo;
+      dom.passTimestamp.textContent = formatTimestampIST(Number(record.timestampMs));
+      dom.passRecordId.textContent = record.recordId;
 
-      function loadExistingPassOrLockNotice(lockEntry) {
-        const records = loadAttendanceRecords();
-        const matched = records.find((r) => r && r.recordId === lockEntry.recordId);
-        const passRecord = matched || {
-          recordId: lockEntry.recordId,
-          rollNo: lockEntry.rollNo || '--',
-          studentName: lockEntry.studentName || 'Recorded Student',
-          className: '--',
-          division: '--',
-          timestamp: lockEntry.submittedAt,
-          gpsStatus: state.eventConfig && state.eventConfig.gpsLock ? 'GPS_VERIFIED' : 'GPS_DISABLED',
-          gpsDistance: null
-        };
-        state.activePassRecord = passRecord;
-        generateDigitalAttendancePass(passRecord);
-        renderApplicationState(STATES.DEVICE_ALREADY_SUBMITTED);
-      }
-
-      /* ========================================================================
-         11. PASS ACTIONS (COPY, PRINT, SHARE)
-         ======================================================================== */
-      async function copyRecordId() {
-        if (!state.activePassRecord) return;
-        const id = state.activePassRecord.recordId;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(id);
-            showToast(`Record ID ${id} copied.`, 'success');
-            return;
-          }
-          const ta = document.createElement('textarea');
-          ta.value = id;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          showToast(`Record ID ${id} copied.`, 'success');
-        } catch (err) {
-          showToast('Unable to copy Record ID.', 'error');
-        }
-      }
-
-      async function shareAttendancePass() {
-        if (!state.activePassRecord || !state.eventConfig) return;
-        const r = state.activePassRecord;
-        const summaryText = `The Commerce Forum — Verified Attendance\nEvent: ${state.eventConfig.name}\nStudent: ${r.studentName} (${r.className} ${r.division}, Roll ${r.rollNo})\nRecord ID: ${r.recordId}`;
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: 'Verified Attendance Pass — The Commerce Forum',
-              text: summaryText
-            });
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
-        }
-        await copyRecordId();
-      }
-
-      /* ========================================================================
-         12. INITIALIZATION & CROSS-TAB SYNC
-         ======================================================================== */
-      function bindEvents() {
-        dom.retryGpsBtn.addEventListener('click', validateGPSLocation);
-
-        dom.togglePinBtn.addEventListener('click', () => {
-          const isHidden = dom.eventPinInput.type === 'password';
-          dom.eventPinInput.type = isHidden ? 'text' : 'password';
-          dom.togglePinBtn.setAttribute('aria-pressed', String(isHidden));
-          dom.togglePinBtn.setAttribute('aria-label', isHidden ? 'Hide PIN' : 'Show PIN');
-        });
-
-        [
-          dom.studentNameInput,
-          dom.classSelect,
-          dom.divisionSelect,
-          dom.rollNoInput,
-          dom.whatsappInput,
-          dom.eventPinInput
-        ].forEach((el) => {
-          el.addEventListener('input', () => {
-            dom.formGlobalAlert.hidden = true;
-            updatePreSubmissionSummary();
-            updateSubmitButtonState();
-          });
-          el.addEventListener('change', () => {
-            dom.formGlobalAlert.hidden = true;
-            updatePreSubmissionSummary();
-            updateSubmitButtonState();
-          });
-        });
-
-        dom.attendanceForm.addEventListener('submit', handleAttendanceSubmit);
-        dom.copyRecordIdBtn.addEventListener('click', copyRecordId);
-        dom.printPassBtn.addEventListener('click', () => window.print());
-        dom.sharePassBtn.addEventListener('click', shareAttendancePass);
-
-        window.addEventListener('storage', (e) => {
-          if (e.key === STORAGE_KEYS.ACTIVE_EVENT) {
-            initializeApp();
-          }
-        });
-      }
-
-      function initializeApp() {
-        renderApplicationState(STATES.INITIALIZING);
-
-        const loaded = loadEventConfiguration();
-        if (!loaded.ok) {
-          state.eventConfig = null;
-          renderApplicationState(
-            loaded.reason === 'EVENT_NOT_AVAILABLE'
-              ? STATES.EVENT_NOT_AVAILABLE
-              : STATES.CONFIGURATION_ERROR
-          );
-          return;
-        }
-
-        state.eventConfig = loaded.config;
-
-        // Layer 1: Portal Status Check
-        if (state.eventConfig.status !== 'OPEN') {
-          renderApplicationState(STATES.PORTAL_CLOSED);
-          return;
-        }
-
-        // Layer 2: Single-Device Lock Check
-        const existingLock = checkDeviceLock(state.eventConfig.eventId);
-        if (existingLock) {
-          loadExistingPassOrLockNotice(existingLock);
-          return;
-        }
-
-        // Layer 3: GPS Geofencing
-        validateGPSLocation();
-      }
-
-      if ('BroadcastChannel' in window) {
-        try {
-          state.broadcastChannel = new BroadcastChannel('commerce_forum_attendance_sync');
-        } catch (err) {
-          state.broadcastChannel = null;
-        }
-      }
-
-      bindEvents();
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeApp);
+      if (record.gpsStatus === 'VERIFIED') {
+        dom.passVerificationBadge.className = 'pass-gps-badge verified';
+        dom.passVerificationBadge.textContent = 'GPS + STAGE PIN VERIFIED';
+        dom.passVerificationDetail.textContent = `Verified ${record.gpsDistance} m from venue (±${Math.round(record.gpsAccuracy)} m accuracy)`;
       } else {
-        initializeApp();
+        dom.passVerificationBadge.className = 'pass-gps-badge disabled';
+        dom.passVerificationBadge.textContent = 'STAGE PIN VERIFIED (GPS BYPASSED)';
+        dom.passVerificationDetail.textContent = 'Venue GPS check bypassed by organizer';
       }
-    })();
+      showScreen('PASS');
+    }
+
+    function renderClosedScreen() {
+      const cfg = state.settings;
+      const progName = cfg && cfg.name ? cfg.name.replace(/\s*\(In collaboration.*\)$/i, '') : 'Menstrual Hygiene & Digital Health Awareness';
+      dom.closedMessageText.textContent =
+        `The attendance window for ${progName} has ended. Submissions are no longer accepted. Please contact The Commerce Forum coordinators in Room No. 34 for assistance.`;
+      showScreen('CLOSED');
+    }
+
+    function updateHeaderEventUI() {
+      const cfg = state.settings;
+      if (!cfg) { dom.headerEventBar.hidden = true; return; }
+      dom.headerEventBar.hidden = false;
+      dom.headerEventName.textContent = cfg.name || '--';
+      if (cfg.subtitle) { dom.headerEventSubtitle.hidden = false; dom.headerEventSubtitle.textContent = cfg.subtitle; }
+      else { dom.headerEventSubtitle.hidden = true; }
+      dom.headerEventVenue.textContent = cfg.venue || '';
+      dom.headerEventDate.textContent = `${formatDisplayDate(cfg.date)} • ${state.countdown.startTime || ''}`;
+      dom.countdownBanner.hidden = !isPortalEffectivelyOpen();
+    }
+
+    function startCountdownLoop() {
+      if (state.countdownTimerId) clearInterval(state.countdownTimerId);
+      state.countdownTimerId = setInterval(() => {
+        if (!state.settings || state.activePassRecord) return;
+        const diff = Number(state.countdown.endTimeMs || 0) - getAuthoritativeNowMs();
+        if (state.portal.status !== 'OPEN' || diff <= 0) {
+          dom.countdownBanner.hidden = true;
+          renderClosedScreen();
+        } else {
+          dom.countdownBanner.hidden = false;
+          dom.countdownText.textContent = `Closes in ${formatDurationHMS(diff)}`;
+        }
+      }, 1000);
+    }
+
+    async function evaluatePortalState() {
+      if (!state.settings) return;
+      updateHeaderEventUI();
+
+      const existingLock = await readDeviceLock(state.eventId);
+      if (existingLock && existingLock.recordId) {
+        renderVerifiedPass(existingLock);
+        return;
+      }
+
+      if (!isPortalEffectivelyOpen()) {
+        renderClosedScreen();
+        return;
+      }
+
+      showScreen('FORM');
+      updateGpsUI();
+      startCountdownLoop();
+    }
+
+    /* ========================================================================
+       9. BOOTSTRAP & REAL-TIME LISTENERS
+       ======================================================================== */
+    function clearSubscriptions() {
+      state.unsubscribers.forEach((u) => { try { u(); } catch (_) {} });
+      state.unsubscribers = [];
+    }
+
+    async function initializePortal() {
+      clearSubscriptions();
+      showScreen('LOADING');
+
+      const waHref = `https://wa.me/${APP_CONFIG.DEVELOPER_WHATSAPP}?text=${encodeURIComponent('Hi Aryan, I saw the Commerce Forum attendance portal and want to build a website.')}`;
+      dom.formWhatsappLink.href = waHref;
+      dom.passWhatsappLink.href = waHref;
+
+      try {
+        const cred = await signInAnonymously(fbAuth);
+        state.uid = cred.user.uid;
+      } catch (err) {
+        dom.offlineErrorTitle.textContent = 'Authentication Error';
+        dom.offlineErrorMessage.textContent = `Unable to initialize student session (${err.message}). Enable Anonymous Auth in Firebase Console.`;
+        showScreen('ERROR');
+        return;
+      }
+
+      const unsubConn = onValue(ref(fbDb, '.info/connected'), (snap) => {
+        state.isConnected = Boolean(snap.val());
+        dom.headerConnectionBadge.className = `header-badge ${state.isConnected ? 'live' : 'amber'}`;
+        dom.headerConnectionText.textContent = state.isConnected ? 'LIVE — SYNCED' : 'OFFLINE — RECONNECTING';
+        updateSubmitButtonState();
+      });
+
+      const unsubOffset = onValue(ref(fbDb, '.info/serverTimeOffset'), (snap) => {
+        state.serverTimeOffsetMs = Number(snap.val()) || 0;
+      });
+
+      const unsubSettings = onValue(ref(fbDb, 'settings'), (snap) => {
+        const val = snap.val();
+        if (!val || !val.event) {
+          dom.offlineErrorTitle.textContent = 'Event Not Initialized';
+          dom.offlineErrorMessage.textContent = 'The coordinator has not initialized the event in Firebase yet.';
+          showScreen('ERROR');
+          return;
+        }
+        state.settings = val.event;
+        state.eventId = val.activeEventId || val.event.eventId || APP_CONFIG.DEFAULT_EVENT_ID;
+        state.pinVerifier = val.pinVerifier || null;
+        evaluatePortalState();
+      }, (err) => {
+        dom.offlineErrorTitle.textContent = 'Database Read Error';
+        dom.offlineErrorMessage.textContent = err.message;
+        showScreen('ERROR');
+      });
+
+      const unsubPortal = onValue(ref(fbDb, 'portal'), (snap) => {
+        if (snap.exists()) {
+          state.portal = snap.val();
+          evaluatePortalState();
+        }
+      });
+
+      const unsubCountdown = onValue(ref(fbDb, 'countdown'), (snap) => {
+        if (snap.exists()) {
+          state.countdown = snap.val();
+          evaluatePortalState();
+        }
+      });
+
+      state.unsubscribers.push(unsubConn, unsubOffset, unsubSettings, unsubPortal, unsubCountdown);
+    }
+
+    dom.retryConnectBtn.addEventListener('click', initializePortal);
+    dom.verifyLocationBtn.addEventListener('click', requestFreshLocation);
+    dom.togglePinBtn.addEventListener('click', () => {
+      const hidden = dom.eventPinInput.type === 'password';
+      dom.eventPinInput.type = hidden ? 'text' : 'password';
+      dom.togglePinBtn.setAttribute('aria-pressed', String(hidden));
+    });
+
+    [dom.studentNameInput, dom.classSelect, dom.divisionSelect, dom.rollNoInput, dom.whatsappInput, dom.eventPinInput]
+      .forEach((el) => {
+        el.addEventListener('input', () => { dom.formGlobalAlert.hidden = true; updateSubmitButtonState(); });
+        el.addEventListener('change', () => { dom.formGlobalAlert.hidden = true; updateSubmitButtonState(); });
+      });
+
+    dom.attendanceForm.addEventListener('submit', handleSubmit);
+    dom.copyRecordIdBtn.addEventListener('click', async () => {
+      if (!state.activePassRecord) return;
+      await navigator.clipboard.writeText(state.activePassRecord.recordId);
+      showToast('Reference ID copied.', 'success');
+    });
+    dom.printPassBtn.addEventListener('click', () => window.print());
+    dom.sharePassBtn.addEventListener('click', async () => {
+      if (!state.activePassRecord) return;
+      const r = state.activePassRecord;
+      const text = `The Commerce Forum — Verified Attendance\nName: ${r.studentName} (${r.className} ${r.division}, Roll ${r.rollNo})\nRef ID: ${r.recordId}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Verified Attendance Pass', text }); return; } catch (_) {}
+      }
+      await navigator.clipboard.writeText(text);
+      showToast('Attendance summary copied to clipboard.', 'success');
+    });
+
+    initializePortal();
   </script>
 </body>
 </html>
